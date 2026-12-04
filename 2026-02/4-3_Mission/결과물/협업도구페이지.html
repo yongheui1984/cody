@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>책상 위 작은 허브 정원 | 콘텐츠 검토</title><style>:root {
+  color-scheme: light;
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  color: #233630;
+  background: #f4f5ed;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1,h2,h3,h4,p,figure { margin: 0; }
+a { color: #245940; text-underline-offset: .22em; }
+.wrap { width: min(1200px, calc(100% - 80px)); margin: auto; }
+.mast { background: #21362b; color: #f9faf3; }
+.mast .wrap { min-height: 59px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
+.mast span:first-child { font-weight: 750; }
+.hero { display: grid; grid-template-columns: 1fr .91fr; gap: 54px; align-items: start; padding: 46px 0 34px; }
+h1 { font-size: clamp(32px, 4vw, 56px); line-height: 1.16; letter-spacing: -.055em; text-wrap: balance; }
+h2 { font-size: 20px; letter-spacing: -.045em; line-height: 1.4; }
+.intro h2 { margin: 22px 0 6px; }
+.intro > p { max-width: 44ch; }
+.work { border-top: 1px solid #cbd2c1; margin-top: 20px; }
+ol { padding-left: 22px; margin: 10px 0 0; }
+li { padding-left: 4px; margin-bottom: 8px; }
+li::marker { color: #4d7055; font-weight: 700; }
+li p { font-size: 14px; line-height: 1.45; color: #4e6253; }
+figure { background: #e9ebdf; border-radius: 18px; overflow: hidden; }
+figure img { width: 100%; display: block; aspect-ratio: 1.2; object-fit: cover; }
+figcaption { padding: 11px 16px; display: flex; gap: 8px; justify-content: space-between; font-size: 13px; }
+.section { border-top: 1px solid #cbd2c1; padding: 22px 0 28px; }
+.platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 11px; align-items: start; }
+.platform { background: #fffef9; min-height: 178px; border-radius: 13px; border: 1px solid #d8dece; padding: 15px 17px; overflow-wrap: anywhere; }
+.cardtop { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; border-bottom: 1px solid #e6eadf; padding-bottom: 7px; margin-bottom: 9px; }
+h3 { font-size: 17px; }
+.cardtop span, .tags { color: #4a6555; font-size: 12px; }
+.platform p { margin-bottom: 6px; font-size: 14px; white-space: pre-wrap; }
+.platform .tags { font-size: 12px; }
+.platform h4 { margin: 5px 0; }
+.file, summary { font-size: 13px; }
+summary { cursor: pointer; }
+footer { padding: 17px 0 25px; font-size: 13px; border-top: 1px solid #cbd2c1; color: #4e6253; }
+.map { padding-top: 48px; }
+.map > p { margin: 12px 0 28px; }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-bottom: 25px; }
+.step { position: relative; background: #fffef9; border: 1px solid #cbd2c1; border-radius: 14px; padding: 16px; }
+.step:not(:last-child)::after { content: "→"; position: absolute; top: 46%; right: -24px; color: #41664b; font-weight: bold; }
+.step p { margin: 7px 0; color: #4e6253; font-size: 14px; }
+.step ul { padding-left: 17px; margin: 8px 0; font-size: 14px; }
+code { display: inline-block; background: #e6eddd; color: #294739; padding: 1px 5px; font-size: 12px; border-radius: 4px; }
+@media (max-width: 790px) {
+  .wrap { width: calc(100% - 36px); }
+  .hero, .platforms, .flow { grid-template-columns: 1fr; gap: 20px; }
+  .hero { padding-top: 26px; }
+  .step:not(:last-child)::after { content: "↓"; top: auto; right: 50%; bottom: -22px; }
+}
+</style></head>
+<body>
+<header class="mast"><div class="wrap"><span>세미나 C</span><span>콘텐츠 검토 · 읽기 전용</span></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="intro"><h1>책상 위 작은 허브 정원</h1>
+      <h2>프로젝트 개요</h2><p>한 주제에서 인스타그램, 블로그, X 초안과 공용 대표 이미지를 생성하는 세미나 C 프로젝트입니다.</p>
+      <div class="work"><h2>작업 과정 요약</h2><ol><li><strong>주제 입력</strong><p>CLI에서 받은 주제를 각 생성 단계에 전달합니다.</p></li><li><strong>플랫폼별 글 생성·검증</strong><p>텍스트 모델로 글을 작성하고 Python이 해시태그 수, 본문 길이, X 가중 길이를 검증합니다.</p></li><li><strong>대표 이미지 생성</strong><p>영어 시각 지시문을 MLX의 SDXL Turbo로 전달합니다.</p></li><li><strong>검토 페이지 저장</strong><p>플랫폼별 Markdown과 대표 이미지를 읽기 전용 페이지에 모읍니다.</p></li></ol></div></div>
+    <figure><img src="대표이미지.png" alt="책상 위 작은 허브 정원 주제로 생성한 대표 이미지">
+      <figcaption>대표 이미지 · 1080 × 1080 <a href="대표이미지.png" download>PNG 받기 ↓</a></figcaption></figure>
+  </section>
+  <section class="section"><h2>플랫폼별 초안</h2><div class="platforms"><article class="platform"><div class="cardtop"><h3>인스타그램</h3><span>76자 · 태그 10개</span></div><p>커피잔 옆에 작은 초록 자리를 내어 볼까요? 바질이나 민트 한 포트를 창가 가까이 두고, 오늘 아침엔 새로 난 잎 하나를 찾아보세요. 🌿</p><p class="tags">#책상정원 #미니허브정원 #바질키우기 #민트키우기 #허브가드닝 #창가정원 #실내정원 #반려식물 #작은화분 #책상꾸미기</p><a class="file" href="인스타그램.md" download>Markdown 받기 ↓</a></article><article class="platform"><div class="cardtop"><h3>블로그</h3><span>본문 901자 · 소제목 3개</span></div><h4>커피잔 옆 한 뼘, 책상 위에 허브 정원을 만드는 법</h4><p>책상에 작은 초록을 들이고 싶은데 물이 넘치거나 잎이 시들까 걱정되나요? 처음에는 허브 한 포트로 시작해 일주일 동안 내 자리의 빛과 화분이 마르는 속도를 관찰해 보세요.</p><details><summary>본문 펼치기</summary><h4>화분을 사기 전에 빛이 닿는 자리를 찾아요</h4><p>책상에서 가장 밝은 곳이 창과 가장 가까운 자리일 때도 있지만, 앞 건물이나 커튼 때문에 빛이 금세 사라지는 곳일 수도 있어요. 오전과 오후에 한 번씩 책상을 살펴 같은 곳에 빛이 얼마나 오래 머무는지 적어 보세요. 잎이 유리창에 닿거나 냉난방 바람을 직접 맞는 자리도 피해요. 책상 전체가 어둡다면 화분이 놓일 자리를 창가 선반까지 넓혀 보는 편이 좋아요. 빛 조건을 먼저 알면 사 온 뒤 자리를 여러 번 옮기는 일을 줄일 수 있어요.</p><h4>한 포트와 물받이로 작게 시작해요</h4><p>향을 차로 즐기고 싶다면 민트, 가끔 요리에 잎을 쓰고 싶다면 바질을 후보로 살펴보세요. 민트가 다른 화분의 공간을 차지하지 않도록 따로 심으면 관리하기 편해요. 어떤 허브든 배수 구멍이 있는 화분과 물받이는 챙겨 주세요. 물을 줄 때는 화분을 싱크대로 옮겨 흙이 고루 젖도록 한 뒤, 물이 빠지고 나면 책상에 돌려놓아요. 바닥의 물을 비워 두면 물받이에 고인 물이 책상 위로 넘치거나 화분 바닥이 계속 잠기는 일을 막을 수 있어요.</p><h4>요일을 정하기보다 흙을 관찰해요</h4><p>매주 월요일에 물을 준다고 정하기보다 식물에 맞는 물 주기 기준을 알아 두세요. 흙 표면을 가볍게 만져 보고 화분의 무게도 들어 보면 어제보다 얼마나 말랐는지 감을 잡을 수 있어요. 처음 일주일은 흙 상태와 물을 준 날을 메모장에 한 줄씩 남겨 보세요. 잎이 기운 없이 보여도 바로 물을 붓기 전에 흙이 이미 젖어 있는지 확인해요. 다른 허브를 더 들이고 싶다면 첫 화분을 어디에 두고 언제 물을 주는지 익숙해진 뒤 한 포트만 더 놓아 보세요.</p><p>오늘 오후에 책상의 빛을 한 번 확인해 보세요. 오래 머무는 밝은 자리를 찾았다면 앞으로 돌볼 작은 화분의 자리가 정해진 거예요.</p></details><a class="file" href="블로그.md" download>Markdown 받기 ↓</a></article><article class="platform"><div class="cardtop"><h3>X (트위터)</h3><span>가중 길이 139 / 280</span></div><p>책상 위 허브 정원은 한 포트면 충분해요. 오늘 오전과 오후에 빛이 가장 오래 머무는 자리를 찾아 바질이나 민트 한 포트를 놓아 보세요. #책상정원</p><a class="file" href="X_트위터.md" download>Markdown 받기 ↓</a></article></div></section>
+  <section class="section"><h2>전문적인 말투 초안</h2><div class="platforms"><article class="platform"><div class="cardtop"><h3>인스타그램</h3><span>86자 · 태그 10개</span></div><p>책상 위 허브 정원은 채광, 배수, 관리 동선부터 확인하세요. 밝은 곳에 한 포트를 놓고, 첫 주에는 흙 상태와 관수 시점을 기록해 관리 주기를 정하세요.</p><p class="tags">#데스크가드닝 #허브정원 #실내허브 #식물관리 #미니가드닝 #실내원예 #채광관리 #화분배수 #바질관리 #민트관리</p><a class="file" href="톤비교.md" download>Markdown 받기 ↓</a></article><article class="platform"><div class="cardtop"><h3>블로그</h3><span>본문 914자 · 소제목 3개</span></div><h4>책상 위 허브 정원 설계 가이드</h4><p>작은 책상에서 허브를 기를 때는 식물 선택보다 배치 조건과 관리 방식이 먼저입니다. 단일 화분으로 시작해 환경에 맞춘 루틴을 마련하는 순서를 소개합니다.</p><details><summary>본문 펼치기</summary><h4>채광을 기준으로 배치 위치를 정한다</h4><p>같은 책상이라도 창의 방향, 차양, 앞 건물에 따라 시간대별 빛의 양이 다릅니다. 구입 전 오전과 오후에 후보 위치를 확인하고, 창문과 책상 사이를 가리는 물체가 있는지 살펴보세요. 창 바로 옆이라도 실내 온도가 크게 변하거나 냉난방 바람이 지속해서 닿는 자리는 피하는 편이 관리에 유리합니다. 후보 위치를 정한 뒤에는 허브마다 요구하는 채광 조건을 확인해 적합한 식물을 고릅니다. 빛이 불충분하면 화분 수를 늘리기 전에 배치 위치부터 재검토합니다.</p><h4>배수 설계로 책상과 뿌리를 보호한다</h4><p>배수 구멍이 있는 화분에는 물받이를 함께 사용합니다. 받침은 물을 모으는 용도이므로 물이 고인 상태에서 뿌리가 오래 잠기지 않게 관리해야 합니다. 물을 줄 때 화분을 싱크대로 이동할 수 있으면 충분히 관수하고 배수한 뒤 원래 자리로 돌려놓기 쉽습니다. 책상 공간을 확보하려면 화분의 지름뿐 아니라 받침 바깥의 여유 공간과 이동 경로도 고려하세요. 잎이 옆으로 자라는 민트처럼 번식이 활발한 식물은 다른 허브와 한 화분에 심기보다 개별 화분으로 관리합니다.</p><h4>관찰 기록을 바탕으로 관리 주기를 조정한다</h4><p>관수 간격은 화분의 크기와 흙의 상태, 실내 온도, 계절에 따라 달라집니다. 같은 요일에 일괄 관수하는 방식을 피하고 식물별 기준에 맞춰 흙의 건조 상태를 확인합니다. 시작 단계에서는 점검 날짜와 흙 상태, 관수 여부를 간단히 기록해 변화의 경향을 살펴보세요. 잎이 처졌을 때도 물 부족으로 단정하기 전에 흙이 젖어 있는지 확인합니다. 처음부터 여러 종을 관리하면 원인을 찾기 어려우므로 단일 화분의 환경과 관리 주기를 파악한 뒤 확장합니다.</p><p>오늘 할 일은 채광 후보지 한 곳의 오전과 오후 상태를 기록하는 것입니다. 기록을 바탕으로 화분과 식물을 고르면 관리 기준이 분명해집니다.</p></details><a class="file" href="톤비교.md" download>Markdown 받기 ↓</a></article><article class="platform"><div class="cardtop"><h3>X (트위터)</h3><span>가중 길이 148 / 280</span></div><p>책상 허브 정원의 우선순위는 채광과 배수입니다. 오전과 오후에 후보 위치의 빛을 확인한 뒤 배수 구멍과 물받이가 있는 화분 한 개로 시작하세요. #실내허브</p><a class="file" href="톤비교.md" download>Markdown 받기 ↓</a></article></div></section>
+  <footer>텍스트 ChatGPT (Codex) · 이미지 SDXL Turbo / MLX</footer>
+</main>
+</body></html>

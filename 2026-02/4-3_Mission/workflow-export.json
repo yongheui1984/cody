@@ -1,0 +1,1069 @@
+{
+  "name": "세미나 C · 소셜 콘텐츠 자동 생성",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ① 뉴스·키워드·주제 추천  `GET /webhook/social-news`\n4-2 뉴스 수집 자동화가 저장한 `ai_news_digest` 기록과 같은 RSS 피드·같은 키워드 기준의 최신 기사를 합쳐 돌려줍니다.",
+        "height": 330,
+        "width": 1500,
+        "color": 7
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000001",
+      "name": "안내 A",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "social-news",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000003",
+      "name": "웹훅 · 뉴스 후보",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "4b3c0000-0000-4000-8000-000000000002"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "ai_news_digest",
+          "mode": "name"
+        },
+        "returnAll": true
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000004",
+      "name": "4-2 저장 기록 조회",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 4-2 뉴스 수집 워크플로우의 피드 목록·키워드와 같은 값을 사용합니다.\nconst rows = $input.all().map((i) => i.json).filter((r) => r && r.url && r.title);\nconst digest = rows\n  .map((r) => ({ title: r.title, summary: r.summary || '', url: r.url, published: r.published || r.createdAt || '' }))\n  .sort((a, b) => String(b.published).localeCompare(String(a.published)))\n  .slice(0, 10);\nreturn [{ json: {\n  feedUrls: [\"https://feeds.bbci.co.uk/news/world/rss.xml\",\"https://www.yna.co.kr/rss/international.xml\",\"https://www.yna.co.kr/rss/politics.xml\",\"https://www.khan.co.kr/rss/rssdata/kh_world.xml\"],\n  keywords: \"(?<![a-z])(?:president|prime minister|election|parliament|congress|senate|sanction|ceasefire|war|diplomat|summit|treaty|government|minister|nato|united nations|military|missile|nuclear|trade war|tariff|protest|coup|referendum|talks)s?(?![a-z])|정상회담|대통령|총리|외교|정부|국회|선거|제재|전쟁|휴전|협상|의회|정당|대선|총선|여당|야당|북한|유엔|나토|안보|미사일|핵|관세|탄핵|국방|정치|정상|회담|공습|분쟁\",\n  digest,\n} }];"
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000005",
+      "name": "4-2 설정과 저장 기록 정리",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "feedUrls",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000006",
+      "name": "피드 주소 펼치기",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.feedUrls }}",
+        "options": {
+          "customFields": "published, updated, summary"
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000007",
+      "name": "공개 RSS 읽기",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('4-2 설정과 저장 기록 정리').first().json;\nconst re = new RegExp(cfg.keywords, 'gi');\nconst strip = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/\\s+/g, ' ').trim();\nconst label = (u) => /bbc\\./.test(u) ? 'BBC World' : /yna\\.co\\.kr/.test(u) ? '연합뉴스' : /khan\\.co\\.kr/.test(u) ? '경향신문' : '뉴스';\nconst seen = new Set();\nconst pool = [];\nfor (const it of $input.all()) {\n  const j = it.json;\n  const url = String(j.link || '').split('#')[0];\n  if (/^\\[(인사|부고|부음|게시판|포토|표|사진|영상|날씨|운세)\\]/.test(String(j.title).trim())) continue;\n  if (!j.title || !/^https?:\\/\\//.test(url) || seen.has(url)) continue;\n  const summary = strip(j.contentSnippet || j.content || j.summary);\n  const found = (strip(j.title) + ' ' + summary).match(re);\n  if (!found) continue;\n  seen.add(url);\n  pool.push({ title: strip(j.title), summary: summary.slice(0, 300), url, published: j.isoDate || j.pubDate || '', source: label(url), hits: found.map((x) => x.toLowerCase()) });\n}\npool.sort((a, b) => String(b.published).localeCompare(String(a.published)));\nconst perSource = {};\nconst candidates = pool.filter((p) => (perSource[p.source] = (perSource[p.source] || 0) + 1) <= 3).slice(0, 9);\nconst count = {};\nfor (const p of pool.slice(0, 60)) for (const h of new Set(p.hits)) count[h] = (count[h] || 0) + 1;\nconst keywords = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([word, n]) => ({ word, count: n }));\nreturn [{ json: {\n  digest: cfg.digest,\n  candidates: candidates.map(({ hits, ...rest }) => rest),\n  keywords,\n  collectedAt: new Date().toISOString(),\n} }];"
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000008",
+      "name": "후보 선별·키워드 집계",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000009",
+      "name": "응답 · 뉴스 후보",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ② 주제 추천  `POST /webhook/social-topics`\n수집된 뉴스 제목·요약을 Claude에 전달해 인스타그램·블로그·X에 모두 쓸 수 있는 주제 5개와 해시태그용 키워드를 받습니다.",
+        "height": 250,
+        "width": 900,
+        "color": 4
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000000a",
+      "name": "안내 B",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        230
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "social-topics",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000000c",
+      "name": "웹훅 · 주제 추천",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        350
+      ],
+      "webhookId": "4b3c0000-0000-4000-8000-00000000000b"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.SOCIAL_BRIDGE_URL || 'http://host.docker.internal:11436') + '/topics' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { news: $json.body.news || [] } }}",
+        "options": {
+          "timeout": 150000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000000d",
+      "name": "Claude 주제 추천",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        350
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000000e",
+      "name": "응답 · 주제 추천",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        600,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ③ 플랫폼별 콘텐츠 생성  `POST /webhook/social-generate`\n주제 입력 → 입력 검사 → 인스타그램·블로그·X 글을 병렬 생성 → 완성된 글을 읽고 대표·문단별 이미지 지시문 작성 → 이미지 4장 생성(Antigravity, 실패 시 Codex: 대표 1 + 블로그 문단 3) → `social_content` 표에 플랫폼별 저장 → 결과 응답",
+        "height": 720,
+        "width": 3560,
+        "color": 5
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000000f",
+      "name": "안내 C",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "social-generate",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000011",
+      "name": "웹훅 · 콘텐츠 생성",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        720
+      ],
+      "webhookId": "4b3c0000-0000-4000-8000-000000000010"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body || {};\nconst topic = String(b.topic || '').replace(/\\s+/g, ' ').trim();\nconst tone = ['friendly', 'professional'].includes(b.tone) ? b.tone : 'friendly';\nconst keywords = Array.isArray(b.keywords) ? b.keywords.map((k) => String(k).replace(/^#/, '').trim()).filter(Boolean).slice(0, 8) : [];\nif (topic.length < 2 || topic.length > 120) return [{ json: { ok: false, error: '주제는 2~120자로 입력하세요.' } }];\nreturn [{ json: { ok: true, topic, tone, keywords } }];"
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000012",
+      "name": "입력 검사",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4b3c0000-0000-4000-8000-000000000013",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000014",
+      "name": "입력 정상?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { error: $json.error } }}",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000015",
+      "name": "응답 · 입력 오류",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.SOCIAL_BRIDGE_URL || 'http://host.docker.internal:11436') + '/instagram' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { topic: $('입력 검사').first().json.topic, tone: $('입력 검사').first().json.tone, keywords: $('입력 검사').first().json.keywords } }}",
+        "options": {
+          "timeout": 150000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000016",
+      "name": "인스타그램 글",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        560
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.SOCIAL_BRIDGE_URL || 'http://host.docker.internal:11436') + '/blog' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { topic: $('입력 검사').first().json.topic, tone: $('입력 검사').first().json.tone, keywords: $('입력 검사').first().json.keywords } }}",
+        "options": {
+          "timeout": 150000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000017",
+      "name": "블로그 글",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        720
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.SOCIAL_BRIDGE_URL || 'http://host.docker.internal:11436') + '/x' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { topic: $('입력 검사').first().json.topic, tone: $('입력 검사').first().json.tone, keywords: $('입력 검사').first().json.keywords } }}",
+        "options": {
+          "timeout": 150000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000018",
+      "name": "X 글",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        880
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.SOCIAL_BRIDGE_URL || 'http://host.docker.internal:11436') + '/image-prompt' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { topic: $json.topic, tone: $json.tone, keywords: $json.keywords, context: { title: $json.blog.title, intro: $json.blog.intro, headings: $json.blog.sections.map((s) => s.heading), sections: $json.blog.sections, caption: $json.instagram.caption } } }}",
+        "options": {
+          "timeout": 150000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000019",
+      "name": "이미지 지시문",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1480,
+        800
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000001a",
+      "name": "세 글 합치기",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1000,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const out = { topic: $('입력 검사').first().json.topic, tone: $('입력 검사').first().json.tone, keywords: $('입력 검사').first().json.keywords };\nfor (const { json: j } of $input.all()) {\n  if (j.caption) out.instagram = { caption: j.caption, hashtags: j.hashtags, attempts: j.attempts };\n  else if (j.sections) out.blog = { title: j.title, intro: j.intro, sections: j.sections, closing: j.closing, attempts: j.attempts };\n  else if (j.post) out.x = { post: j.post, weight: j.weight, attempts: j.attempts };\n}\nif (!out.instagram || !out.blog || !out.x) throw new Error('플랫폼 글이 비었습니다.');\nreturn [{ json: out }];"
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000001b",
+      "name": "텍스트 조립",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1240,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.SOCIAL_BRIDGE_URL || 'http://host.docker.internal:11436') + '/image' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { visual_prompt: $json.visual_prompt, section_prompts: $json.section_prompts } }}",
+        "options": {
+          "timeout": 900000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000001c",
+      "name": "대표 이미지 생성",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1720,
+        800
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "const t = $('텍스트 조립').first().json;\nconst img = $input.first().json;\nconst ip = $('이미지 지시문').first().json;\nconst prompt = ip.visual_prompt;\nconst sectionImages = (img.sections || []).map((s, i) => ({ file: s.file, prompt: ip.section_prompts[i] }));\nif (!img.png) throw new Error('이미지가 생성되지 않았습니다.');\nreturn [{ json: {\n  runId: img.id,\n  topic: t.topic,\n  tone: t.tone,\n  keywords: t.keywords,\n  instagram: t.instagram,\n  blog: t.blog,\n  x: t.x,\n  image: { prompt, file: img.file, dataUrl: 'data:image/png;base64,' + img.png },\n  sectionImages,\n} }];"
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000001d",
+      "name": "결과 조립",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "social_content",
+        "columns": {
+          "column": [
+            {
+              "name": "run_id",
+              "type": "string"
+            },
+            {
+              "name": "topic",
+              "type": "string"
+            },
+            {
+              "name": "tone",
+              "type": "string"
+            },
+            {
+              "name": "platform",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "content",
+              "type": "string"
+            },
+            {
+              "name": "hashtags",
+              "type": "string"
+            },
+            {
+              "name": "image_file",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000001e",
+      "name": "저장 표 준비",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        800
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $('결과 조립').first().json;\nconst now = new Date().toISOString();\nconst base = { run_id: r.runId, topic: r.topic, tone: r.tone, image_file: r.image.file, created_at: now };\nconst blogText = [r.blog.intro, ...r.blog.sections.map((s, i) => s.heading + '\\n![' + s.heading + '](runs/' + ((r.sectionImages[i] || {}).file || '') + ')\\n' + s.body), r.blog.closing].join('\\n\\n');\nreturn [\n  { json: { ...base, platform: 'instagram', title: '', content: r.instagram.caption, hashtags: r.instagram.hashtags.join(' ') } },\n  { json: { ...base, platform: 'blog', title: r.blog.title, content: blogText, hashtags: '' } },\n  { json: { ...base, platform: 'x', title: '', content: r.x.post, hashtags: '' } },\n];"
+      },
+      "id": "4b3c0000-0000-4000-8000-00000000001f",
+      "name": "플랫폼별 저장 행 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2440,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "social_content",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000020",
+      "name": "플랫폼별 저장",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2680,
+        800
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $('결과 조립').first().json;\nconst rows = $input.all().filter((i) => i.json && i.json.id !== undefined && !i.json.error).length;\nreturn [{ json: { ...r, saved: { table: 'social_content', rows } } }];"
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000021",
+      "name": "응답 정리",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2920,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000022",
+      "name": "응답 · 콘텐츠",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        3160,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ④ 저장 결과 조회  `GET /webhook/social-saved`\n`social_content` 표에 플랫폼별로 저장된 행을 실행 단위로 묶어 최근 5건을 돌려줍니다.",
+        "height": 250,
+        "width": 1100,
+        "color": 3
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000023",
+      "name": "안내 D",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        1320
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "social-saved",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000025",
+      "name": "웹훅 · 저장 결과",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1440
+      ],
+      "webhookId": "4b3c0000-0000-4000-8000-000000000024"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "social_content",
+          "mode": "name"
+        },
+        "returnAll": true
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000026",
+      "name": "저장 표 조회",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        1440
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map((i) => i.json).filter((r) => r && r.run_id && r.platform);\nconst runs = {};\nfor (const r of rows) {\n  const run = (runs[r.run_id] ??= { run_id: r.run_id, topic: r.topic, tone: r.tone, created_at: r.created_at, image_file: r.image_file, items: {} });\n  run.items[r.platform] = { title: r.title || '', content: r.content || '', hashtags: r.hashtags || '' };\n}\nconst list = Object.values(runs).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));\nreturn [{ json: { total: list.length, rows: rows.length, runs: list.slice(0, 5) } }];"
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000027",
+      "name": "실행 단위로 묶기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        1440
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "4b3c0000-0000-4000-8000-000000000028",
+      "name": "응답 · 저장 결과",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        780,
+        1440
+      ]
+    }
+  ],
+  "connections": {
+    "웹훅 · 뉴스 후보": {
+      "main": [
+        [
+          {
+            "node": "4-2 저장 기록 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4-2 저장 기록 조회": {
+      "main": [
+        [
+          {
+            "node": "4-2 설정과 저장 기록 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4-2 설정과 저장 기록 정리": {
+      "main": [
+        [
+          {
+            "node": "피드 주소 펼치기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "피드 주소 펼치기": {
+      "main": [
+        [
+          {
+            "node": "공개 RSS 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "공개 RSS 읽기": {
+      "main": [
+        [
+          {
+            "node": "후보 선별·키워드 집계",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "후보 선별·키워드 집계": {
+      "main": [
+        [
+          {
+            "node": "응답 · 뉴스 후보",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "웹훅 · 주제 추천": {
+      "main": [
+        [
+          {
+            "node": "Claude 주제 추천",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude 주제 추천": {
+      "main": [
+        [
+          {
+            "node": "응답 · 주제 추천",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "웹훅 · 콘텐츠 생성": {
+      "main": [
+        [
+          {
+            "node": "입력 검사",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "입력 검사": {
+      "main": [
+        [
+          {
+            "node": "입력 정상?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "입력 정상?": {
+      "main": [
+        [
+          {
+            "node": "인스타그램 글",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "블로그 글",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "X 글",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "응답 · 입력 오류",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "인스타그램 글": {
+      "main": [
+        [
+          {
+            "node": "세 글 합치기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "블로그 글": {
+      "main": [
+        [
+          {
+            "node": "세 글 합치기",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "X 글": {
+      "main": [
+        [
+          {
+            "node": "세 글 합치기",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "텍스트 조립": {
+      "main": [
+        [
+          {
+            "node": "이미지 지시문",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "대표 이미지 생성": {
+      "main": [
+        [
+          {
+            "node": "결과 조립",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "결과 조립": {
+      "main": [
+        [
+          {
+            "node": "저장 표 준비",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "저장 표 준비": {
+      "main": [
+        [
+          {
+            "node": "플랫폼별 저장 행 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "플랫폼별 저장 행 만들기": {
+      "main": [
+        [
+          {
+            "node": "플랫폼별 저장",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "플랫폼별 저장": {
+      "main": [
+        [
+          {
+            "node": "응답 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "응답 정리": {
+      "main": [
+        [
+          {
+            "node": "응답 · 콘텐츠",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "웹훅 · 저장 결과": {
+      "main": [
+        [
+          {
+            "node": "저장 표 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "저장 표 조회": {
+      "main": [
+        [
+          {
+            "node": "실행 단위로 묶기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "실행 단위로 묶기": {
+      "main": [
+        [
+          {
+            "node": "응답 · 저장 결과",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "세 글 합치기": {
+      "main": [
+        [
+          {
+            "node": "텍스트 조립",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "이미지 지시문": {
+      "main": [
+        [
+          {
+            "node": "대표 이미지 생성",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Seoul",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "executionTimeout": 900
+  },
+  "id": "SocialContentC01"
+}
