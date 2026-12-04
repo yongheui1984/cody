@@ -41,7 +41,7 @@
             {
               "id": "8f2a6442-a051-465f-b697-d5682b4277db",
               "name": "feedUrls",
-              "value": "={{ ['https://feeds.bbci.co.uk/news/world/rss.xml','https://www.yna.co.kr/rss/international.xml','https://www.yna.co.kr/rss/politics.xml','https://www.khan.co.kr/rss/rssdata/kh_world.xml'] }}",
+              "value": "={{ ['https://www.theverge.com/rss/ai-artificial-intelligence/index.xml','https://www.technologyreview.com/topic/artificial-intelligence/feed','https://www.aitimes.com/rss/allArticle.xml','https://feeds.feedburner.com/zdkorea'] }}",
               "type": "array"
             },
             {
@@ -65,7 +65,7 @@
             {
               "id": "c4d4914c-f4fb-44d1-9028-09f4f454398b",
               "name": "keywords",
-              "value": "(?<![a-z])(?:president|prime minister|election|parliament|congress|senate|sanction|ceasefire|war|diplomat|summit|treaty|government|minister|nato|united nations|military|missile|nuclear|trade war|tariff|protest|coup|referendum|talks)s?(?![a-z])|정상회담|대통령|총리|외교|정부|국회|선거|제재|전쟁|휴전|협상|의회|정당|대선|총선|여당|야당|북한|유엔|나토|안보|미사일|핵무기|핵실험|핵협상|핵전력|핵위협|관세|탄핵|국방|정치|정상|회담|공습|분쟁",
+              "value": "(?<![a-z])(?:ai|artificial intelligence|llm|openai|anthropic|chatgpt|claude|gemini|copilot|machine learning|deep learning|neural network|generative|agentic)s?(?![a-z])|인공지능|생성형|챗GPT|챗봇|오픈AI|앤트로픽|거대언어모델|대규모언어모델|머신러닝|딥러닝|에이전트|파운데이션 모델|신경망",
               "type": "string"
             },
             {

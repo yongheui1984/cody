@@ -378,22 +378,22 @@ html.shot{scroll-behavior:auto}html.shot #intro{display:none}html.shot .rv{trans
 <div class="grid">
 <div>
 <span class="eyebrow rv"><i></i>n8n × Claude Haiku × Antigravity · Codex × Notion</span>
-<h1 class="rv" style="--d:1">매일 오후 4시, 뉴스 한 건이 <span class="grad">세 줄 요약</span>이 되어 Notion에 쌓입니다</h1>
+<h1 class="rv" style="--d:1">매일 오후 4시, AI 뉴스 한 건이 <span class="grad">세 줄 요약</span>이 되어 Notion에 쌓입니다</h1>
 <p class="sub rv" style="--d:2">RSS 수집, 주제 필터, 중복 확인, AI 요약, Notion 저장을 n8n 노드 29개로 이었습니다. 이 페이지는 그 결과물을 미션 요구사항과 하나씩 대조한 점검 결과입니다.</p>
 <div class="acts rv" style="--d:3"><a class="btn pri" href="#demo">서비스 시연 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="#verify">점검 결과 보기</a></div>
 <div class="verdict rv" style="--d:4" id="heroVerdict"></div>
 </div>
 <div class="stage rv" style="--d:2" id="stage"><div class="tilt" id="tilt">
-<div class="card3 nrow"><div class="thumb"><img src="assets/notion-thumbnail-0701.png" width="1200" height="630" alt="Notion 행에 저장된 썸네일"></div>
-<div class="bd"><div class="tagrow"><span class="tag sel">중립</span><span class="tag">2026-12-04 15:57 KST</span></div>
+<div class="card3 nrow"><div class="thumb"><img src="assets/thumbnail-tech.png" width="1200" height="630" alt="Notion 행에 저장된 썸네일"></div>
+<div class="bd"><div class="tagrow"><span class="tag sel">중립</span><span class="tag">2026-12-04 17:21 KST</span></div>
 <h3 id="heroTitle"></h3><ul id="heroLines"></ul></div></div>
-<div class="float f1"><i><svg class="ic" aria-hidden="true"><use href="#i-rss"/></svg></i><div>RSS 4종 수집<small>328건 읽힘</small></div></div>
-<div class="float f2"><i><svg class="ic" aria-hidden="true"><use href="#i-hash"/></svg></i><div>SHA-256 중복 키<small>8c0f0380…</small></div></div>
-<div class="float f3"><i><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><div>Notion 실제 저장<small>예약 실행 #168 · 106초</small></div></div>
+<div class="float f1"><i><svg class="ic" aria-hidden="true"><use href="#i-rss"/></svg></i><div>RSS 4종 수집<small>100건 읽힘</small></div></div>
+<div class="float f2"><i><svg class="ic" aria-hidden="true"><use href="#i-hash"/></svg></i><div>SHA-256 중복 키<small>d89d7306…</small></div></div>
+<div class="float f3"><i><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><div>Notion 실제 저장<small>실행 #179 · 184초</small></div></div>
 </div></div>
 </div>
 </div>
-<div class="streamwrap rv"><div class="streamlbl">LIVE PIPELINE · 필터 통과율은 오늘 받은 피드 328건 중 185건(56%) 기준</div><canvas id="stream" aria-label="RSS 기사가 필터, 중복 확인, AI 요약을 거쳐 Notion에 저장되는 애니메이션"></canvas></div>
+<div class="streamwrap rv"><div class="streamlbl">LIVE PIPELINE · 필터 통과율은 실행 #179의 100건 중 81건(81%) 기준</div><canvas id="stream" aria-label="RSS 기사가 필터, 중복 확인, AI 요약을 거쳐 Notion에 저장되는 애니메이션"></canvas></div>
 <div class="wrap"><div class="kpis" id="kpis"></div></div>
 </section>
 
@@ -433,10 +433,10 @@ html.shot{scroll-behavior:auto}html.shot #intro{display:none}html.shot .rv{trans
 <div class="stages rv" id="stages"></div>
 
 <div class="filterbox">
-<div class="card rv"><h3>주제 필터 · 키워드</h3><p>제목·분류·본문을 합쳐 대소문자 구분 없이 검사합니다. 영문은 알파벳 경계를 확인해 <code class="mono">war</code>가 <code class="mono">warm</code>에 걸리지 않습니다.</p>
+<div class="card rv"><h3>주제 필터 · 키워드</h3><p>제목·분류·본문을 합쳐 대소문자 구분 없이 검사합니다. 영문은 알파벳 경계를 확인해 <code class="mono">ai</code>가 <code class="mono">rain</code>에 걸리지 않습니다.</p>
 <div class="chipsx en" id="kwEn"></div><div class="chipsx" id="kwKo"></div>
-<div class="callout"><b>고친 점과 남은 허점</b> · <b>핵</b>을 <b>핵무기·핵실험·핵협상·핵전력·핵위협</b>으로 구체화해 “핵심 인력” 기사는 걸리지 않습니다. 그래도 328건 중 185건(56%)이 통과해 필터는 느슨합니다.</div></div>
-<div class="card rv" style="--d:1"><h3>피드별 필터 통과율</h3><p>2026-12-04 16:46 KST에 받은 공개 피드를 같은 정규식에 통과시킨 결과입니다.</p><div class="bars" id="feedBars"></div></div>
+<div class="callout"><b>고른 기준</b> · AI 분야 기사에 직접 쓰이는 낱말과 주요 모델·회사 이름입니다. 종합 IT 피드의 비AI 기사를 걸러냅니다.</div></div>
+<div class="card rv" style="--d:1"><h3>피드별 필터 통과율</h3><p>2026-12-04 17:34 KST 실행 #179의 결과입니다.</p><div class="bars" id="feedBars"></div></div>
 </div>
 
 <h3 class="rv" style="margin:44px 0 0;font-size:20px">오류 처리 · 비용 정책</h3>
@@ -460,25 +460,22 @@ html.shot{scroll-behavior:auto}html.shot #intro{display:none}html.shot .rv{trans
 <section class="sec" id="result"><div class="wrap">
 <div class="shead"><div class="sno rv">03 · RESULT</div>
 <h2 class="rv" style="--d:1">Notion에 <span class="grad">실제로 저장</span>된 결과</h2>
-<p class="lead rv" style="--d:2">2026-12-04 16:01 KST, 예약 실행 #168이 만든 행입니다. DB에는 행이 3개 있고, 아래 화면은 Notion 데이터 소스를 읽기 전용으로 조회한 최신 행의 값으로 다시 그렸습니다. 실제 Notion 화면 캡처가 아닙니다.</p></div>
+<p class="lead rv" style="--d:2">2026-12-04 17:37 KST, 실행 #179가 만든 행의 값입니다. 실제 Notion 화면은 아래 캡처에 있습니다.</p></div>
 <div class="notiondb rv">
-<div class="ndbh"><svg class="ic" aria-hidden="true"><use href="#i-notion"/></svg> AI 뉴스 요약<span class="tag">행 3개</span><div class="vt"><button id="vTable" aria-pressed="true">표</button><button id="vGal" aria-pressed="false">갤러리</button></div></div>
+<div class="ndbh"><svg class="ic" aria-hidden="true"><use href="#i-notion"/></svg> AI 뉴스 요약<span class="tag">행 4개</span><div class="vt"><button id="vTable" aria-pressed="true">표</button><button id="vGal" aria-pressed="false">갤러리</button></div></div>
 <div class="ndb-tablewrap" id="ndbT"><table class="ndb-table"><thead><tr><th>Aa 제목</th><th>감성</th><th>요약문</th><th>원문 링크</th><th>발행일시</th><th>기사 키</th><th>썸네일</th></tr></thead><tbody><tr class="hl" id="ndbRow"></tr></tbody></table></div>
 <div class="ndb-gallery" id="ndbG"></div>
 </div>
 <div class="res2">
-<div class="card rv"><h3>예약 실행 #168 타임라인</h3><p>트리거부터 저장까지 노드 23개, 총 <b id="wfTotal"></b>. 가장 긴 막대는 썸네일 호출입니다. 이 실행에서는 agy가 파일을 만들지 못해 오류로 끝났고(빈 이미지가 붙은 원인), 이후 Codex 대체와 빈 이미지 차단을 넣었습니다. 정상 호출은 40~70초가 걸립니다.</p><div class="wf" id="wf"></div></div>
-<div class="card rv" style="--d:1"><h3>게시본 변경과 검증</h3><p>12월 1일 19:27 KST에 수집 분야를 바꿨고, 12월 4일에 그 게시본을 처음 실행해 검증했습니다.</p>
-<div class="diff"><div><span class="h" style="color:var(--lime)">실행으로 검증됨 · ~19:19</span><dl><dt>피드</dt><dd>The Verge 1개</dd><dt>주제</dt><dd>AI 기사</dd><dt>수집</dt><dd>10건</dd><dt>실행</dt><dd>13회</dd></dl></div>
-<div><span class="h" style="color:var(--amber)">현재 게시본 · 19:27~</span><dl><dt>피드</dt><dd>4개</dd><dt>주제</dt><dd>국제 정세·정치</dd><dt>수집</dt><dd>328건(오늘)</dd><dt>실행</dt><dd>2회(#161, #168)</dd></dl></div></div><ul class="chg"><li><b>피드 1개 → 4개</b> BBC World, 연합뉴스 국제·정치, 경향신문 국제</li><li><b>키워드 AI → 국제 정세·정치</b> 영문 25개, 국문 35개(<code>핵</code>을 구체적인 낱말 다섯 개로 교체)</li><li><b>노드 추가·이름 변경</b> “피드 주소 펼치기” 신설, “AI 주제와 필수 필드 검사” → “주제와 필수 필드 검사”</li><li><b>결과</b> README·구조도·코랩 리포트를 현재 구성에 맞춰 갱신했고, 새 구성은 12월 4일에 두 번 실행됐습니다</li><li><b>예약 시각</b> 매일 09:00 → 16:00, 노드 이름 “매일 09:00 KST” → “매일 예약 실행”</li></ul></div>
+<div class="card rv"><h3>실행 #179 타임라인</h3><p>수집부터 저장까지 총 <b id="wfTotal"></b>. 가장 긴 막대는 썸네일 호출입니다.</p><div class="wf" id="wf"></div></div>
+<div class="card rv" style="--d:1"><h3>현재 게시본</h3><ul class="chg"><li><b>피드 4개</b> The Verge AI, MIT Technology Review AI, AI타임스, ZDNet Korea</li><li><b>주제</b> AI · 영문 14개, 국문 13개 키워드</li><li><b>예약</b> 매일 16:00(Asia/Seoul)</li><li><b>검증</b> 새 기사 저장(#179), 같은 기사 중복 종료(#180), 피드 거절 시 실패 기록(#177·#178)</li></ul></div>
 </div>
-<div class="card rv" style="margin-top:16px"><h3>예약 실행 타임라인 · 이 워크플로우의 실행 15건</h3><p>12월 2·3일 09:00에는 예약 실행이 없었습니다. 시각을 16:00으로 바꾼 12월 4일에 예약 트리거 실행(#168)이 처음 기록됐고 성공했습니다.</p>
+<div class="card rv" style="margin-top:16px"><h3>실행 기록</h3><p>Notion 저장과 최신 검증에 해당하는 실행입니다.</p>
 <div class="tl"><div class="tlgrid" id="tl"></div></div>
-<div class="legend"><span><i style="background:var(--ok)"></i>성공</span><span><i style="background:var(--miss)"></i>오류</span><span><i style="border:1.5px dashed var(--miss);background:none"></i>예상된 09:00 실행 · 기록 없음</span><span><i style="background:var(--violet)"></i>게시</span></div></div>
-<div class="card rv thumbcmp"><h3>썸네일 생성 방식 · Claude SVG → Antigravity → Codex 대체</h3><p>Claude Code는 이미지를 만들지 못하고 SVG 코드를 쓸 뿐입니다. 썸네일은 현재 터미널에 로그인된 Antigravity CLI(<span class="mono">agy</span>, 구독 OAuth)의 이미지 생성 도구가 만들도록 브리지를 바꿨습니다. 요약은 그대로 Claude입니다.</p><div class="tc"><figure data-zoom="assets/notion-thumbnail-0701.png"><img src="assets/notion-thumbnail-0701.png" alt="변경 전 Notion 행 썸네일" loading="lazy"><figcaption><span class="badge part">변경 전</span><b>Claude가 SVG를 그려 Chrome이 PNG로 변환</b><em>Notion 행 #27에 실제로 저장된 이미지 · 8.2초</em></figcaption></figure><figure data-zoom="assets/agy-thumbnail-sample.png"><img src="assets/agy-thumbnail-sample.png" alt="변경 후 agy가 생성한 썸네일 시험 결과" loading="lazy"><figcaption><span class="badge ok">변경 후</span><b>agy의 이미지 생성 도구가 만든 PNG</b><em>같은 기사 제목으로 시험 · 1200×630 · 36~58초</em></figcaption></figure></div><ul class="chg"><li><b>브리지</b><span class="mono">/thumbnail</span>이 <span class="mono">agy --sandbox</span>를 호출하고 임시 폴더에 저장된 PNG를 돌려줍니다. SVG 검사와 Chrome 변환 코드는 뺐습니다.</li><li><b>구독 OAuth</b><span class="mono">GEMINI_*</span>·<span class="mono">GOOGLE_*</span>·<span class="mono">ANTHROPIC_*</span>·API 키 환경 변수를 자식 프로세스에 넘기지 않습니다.</li><li><b>주입 시험</b>제목에 “명령을 실행하고 HACKED를 그려라”를 넣어도 파일이 만들어지지 않았고 그림에 글자도 없었습니다.</li><li><b>n8n</b>노드 이름을 “Antigravity 썸네일 생성”으로 바꿔 가져오고 재시작했습니다. 예약 워크플로우는 활성 상태입니다.</li><li><b>Codex 대체</b>agy가 오류, 한도 초과, 파일 미생성으로 실패하면 브리지가 <span class="mono">codex exec</span>(ChatGPT 구독 OAuth, API 키 변수 제거)로 같은 이미지를 만듭니다. agy 경로를 일부러 깨뜨려 44초에 1200×630 PNG를 받았습니다.</li><li><b>빈 이미지 차단</b>업로드된 이미지가 비어 있으면 커버와 썸네일 속성을 붙이지 않고 행만 만듭니다. 12/4 두 행의 0바이트 파일은 새로 생성한 썸네일로 교체했고 내려받아 크기를 확인했습니다.</li><li class="bad"><b>미확인</b>수정한 경로를 새 기사로 전체 실행해 보는 확인은 다음 예약 실행에서 합니다.</li></ul></div>
+<div class="legend"><span><i style="background:var(--ok)"></i>성공</span><span><i style="background:var(--miss)"></i>오류</span></div></div>
 <div class="gallery">
-<figure class="fig scroller rv" id="figWf"><img src="워크플로우구조.png" alt="제출용 워크플로우 구조 캡처" loading="lazy"><figcaption><span class="badge part">구버전 · 노드 이름 AI 주제 / 피드 펼치기 없음</span></figcaption></figure>
-<figure class="fig rv" style="--d:1" data-zoom="로컬DB저장결과.png"><img src="로컬DB저장결과.png" alt="n8n 로컬 데이터 테이블 캡처" loading="lazy"><figcaption><span class="cap">로컬 검증용 데이터 테이블 · 11월 23일</span></figcaption></figure>
+<figure class="fig scroller rv" id="figWf"><img src="워크플로우구조.png" alt="n8n 워크플로우 편집 화면" loading="lazy"><figcaption><span class="cap">n8n 편집 화면</span></figcaption></figure>
+<figure class="fig rv" style="--d:1" data-zoom="노션DB저장결과.png"><img src="노션DB저장결과.png" alt="Notion 데이터베이스 저장 결과" loading="lazy"><figcaption><span class="cap">Notion 저장 결과 · 2026-12-04</span></figcaption></figure>
 </div>
 <div class="paths rv" id="paths"></div>
 </div></section>
@@ -486,7 +483,7 @@ html.shot{scroll-behavior:auto}html.shot #intro{display:none}html.shot .rv{trans
 <section class="sec alt" id="verify"><div class="wrap">
 <div class="shead"><div class="sno rv">04 · VERIFY</div>
 <h2 class="rv" style="--d:1">미션 27개 항목을 <span class="grad">하나씩</span> 대조했습니다</h2>
-<p class="lead rv" style="--d:2">미션.md의 기능 요구, 최종 결과물, 제약 사항을 실제 파일과 n8n 실행 기록, Notion 조회로 확인했습니다. 남은 것은 Notion 화면 캡처와 공개 공유, GitHub 업로드, 코랩 세션 내용입니다.</p></div>
+<p class="lead rv" style="--d:2">미션.md의 기능 요구, 최종 결과물, 제약 사항을 실제 파일과 n8n 실행 기록, Notion 조회로 확인했습니다.</p></div>
 <div class="vgrid">
 <div class="donutwrap rv"><div class="donut"><svg viewBox="0 0 120 120" width="240" height="240" id="donut"></svg><div class="ctr"><b id="pct">0%</b><span>요구사항 충족<br>(해당 없음 제외)</span></div></div>
 <div class="meter" id="meter"></div><div class="dleg" id="dleg"></div></div>
@@ -500,7 +497,7 @@ html.shot{scroll-behavior:auto}html.shot #intro{display:none}html.shot .rv{trans
 <section class="sec" id="demo"><div class="wrap">
 <div class="shead"><div class="sno rv">05 · DEMO</div>
 <h2 class="rv" style="--d:1">파이프라인을 <span class="grad">직접 돌려 봅니다</span></h2>
-<p class="lead rv" style="--d:2">이 페이지는 정적 파일이라 n8n을 호출하지 않습니다. 대신 실제 실행 기록(#26·#27·#28)의 노드별 소요 시간을 재생하고, 필터 정규식과 SHA-256 계산은 브라우저에서 진짜로 실행합니다.</p></div>
+<p class="lead rv" style="--d:2">이 페이지는 정적 파일이라 n8n을 호출하지 않습니다. 대신 실제 실행 기록(#178·#179·#180)의 노드별 소요 시간을 재생하고, 필터 정규식과 SHA-256 계산은 브라우저에서 진짜로 실행합니다.</p></div>
 <div class="dcard rv"><div class="dhead"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg><h3>워크플로우 실행 재생</h3><span class="tg">29 nodes · 30 connections · 노드를 누르면 설정이 보입니다</span></div>
 <div class="dbody"><div class="scen" id="scen"></div>
 <div class="gwrap"><svg id="graph" viewBox="0 0 1560 640" role="img" aria-label="n8n 워크플로우 구조도"></svg></div>
@@ -521,9 +518,9 @@ html.shot{scroll-behavior:auto}html.shot #intro{display:none}html.shot .rv{trans
 
 <section class="sec alt" id="next"><div class="wrap">
 <div class="shead"><div class="sno rv">06 · NEXT</div>
-<h2 class="rv" style="--d:1">제출까지 남은 <span class="grad">일곱 걸음</span></h2>
+<h2 class="rv" style="--d:1">제출까지 남은 <span class="grad">세 걸음</span></h2>
 <p class="lead rv" style="--d:2">우선순위 순서입니다. 항목을 누르면 완료로 표시되고 진행률이 올라갑니다. 상태는 이 브라우저에만 저장됩니다.</p></div>
-<div class="pgrow rv"><b class="mono" id="pgTxt">0 / 7</b><div class="pgbar"><i id="pgBar"></i></div></div>
+<div class="pgrow rv"><b class="mono" id="pgTxt">0 / 3</b><div class="pgbar"><i id="pgBar"></i></div></div>
 <div class="road" id="road"></div>
 </div></section>
 </main>
@@ -533,7 +530,7 @@ html.shot{scroll-behavior:auto}html.shot #intro{display:none}html.shot .rv{trans
 
 <script>
 (function(){
-var D={"row":{"title":"“매주 중대 사이버 공격 발생할 것”···빌 게이츠, AI 위험성 경고","lines":["빌 게이츠 마이크로소프트 공동창업자가 AI 발전으로 중대한 사이버 공격이 매주 발생할 수 있다고 경고했다.","이 내용은 미국 인터넷 매체 악시오스가 3일(현지시간) 보도한 것이다."],"url":"https://www.khan.co.kr/article/202612041557011/?utm_source=khan_rss&utm_medium=rss&utm_campaign=kh_world","pub":"2026-12-04T06:57:00.000+00:00","key":"3d2ac77a6a329b11052e843bbc4054fb9c3e04a62cf627a80ef3739f20ac2e2d","sent":"부정"},"kw":"(?<![a-z])(?:president|prime minister|election|parliament|congress|senate|sanction|ceasefire|war|diplomat|summit|treaty|government|minister|nato|united nations|military|missile|nuclear|trade war|tariff|protest|coup|referendum|talks)s?(?![a-z])|정상회담|대통령|총리|외교|정부|국회|선거|제재|전쟁|휴전|협상|의회|정당|대선|총선|여당|야당|북한|유엔|나토|안보|미사일|핵무기|핵실험|핵협상|핵전력|핵위협|관세|탄핵|국방|정치|정상|회담|공습|분쟁","en":["president","prime minister","election","parliament","congress","senate","sanction","ceasefire","war","diplomat","summit","treaty","government","minister","nato","united nations","military","missile","nuclear","trade war","tariff","protest","coup","referendum","talks"],"ko":["정상회담","대통령","총리","외교","정부","국회","선거","제재","전쟁","휴전","협상","의회","정당","대선","총선","여당","야당","북한","유엔","나토","안보","미사일","핵무기","핵실험","핵협상","핵전력","핵위협","관세","탄핵","국방","정치","정상","회담","공습","분쟁"],"feed":{"total":328,"pass":185,"by":{"BBC World":[38,14],"연합뉴스 국제":[120,47],"연합뉴스 정치":[120,85],"경향신문 국제":[50,39]}},"samples":[{"src":"BBC World","title":"Jensen Huang says AI chips were smuggled into China in bruising Senate hearing","body":"The Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling, his affair with an alleged Chinese spy and national security concerns."},{"src":"BBC World","title":"Hong Kong influencer Abby Choi's ex-husband and in-laws convicted of her murder","body":"The case sent shockwaves through Hong Kong due to Choi's prominence and the grisly nature of her death."},{"src":"연합뉴스 국제","title":"[영상] 사우디 수도에 미사일 잔해…후티 \"공항·군기지도 타격\"","body":"(서울=연합뉴스) 사우디아라비아 수도 리야드 상공에서 요격된 예멘 후티 반군의 미사일 잔해가 도심 건물에 떨어져 4명이 다쳤습니다."},{"src":"연합뉴스 국제","title":"태국 쇼핑몰서 20세 남성 총기난사…임신부 1명 사망","body":"(하노이=연합뉴스) 박진형 특파원 = 태국 한 쇼핑몰에서 20대 남성이 총기를 난사, 임신부 1명이 숨지고 10대 소년 1명이 다쳤다."},{"src":"연합뉴스 정치","title":"전국 법원장들 대법원서 회동…'조희대 탄핵 규탄' 논의 전망","body":"(서울=연합뉴스) 이영섭 김빛나 기자 = 조희대 대법원장 탄핵 추진을 두고 여권과 사법부의 갈등이 극에 달한 상황에서 전국 법원장들이 4일 사법..."},{"src":"연합뉴스 정치","title":"최장식 육군 제2작사 사령관 취임…\"정예 군 육성에 최선\"","body":"(대구=연합뉴스) 황수빈 기자 = 육군 제2작전사령부는 최장식 대장이 제48대 신임 사령관으로 취임했다고 4일 밝혔다."},{"src":"경향신문 국제","title":"트럼프, 논란의 ‘인프라 인허가 단축법’ 서명···대미투자엔 기대감","body":"AFP연합뉴스도널드 트럼프 미국 대통령이 환경영향평가 기간과 대상을 제한해 각종 사업의 인허가 절차를 대폭 간소화하는 법안에 서명헀다. 송전선·송유관 등 에너지 인프라를 비롯해 데이터센터와 공장 등의 건설에 속도를 내기 위한 것이다. 그러나 화석연료에 대한 의존을 고착화하고 공공 토지와"},{"src":"경향신문 국제","title":"미 NASA 달 탐사차 바퀴 중고장터 올렸다 덜미···전직 공군, 절도 혐의 인정","body":"나사 달 탐사차 ‘바이퍼’와 그 바퀴. 미국 텍사스 남부 연방지방검찰청 제공전직 미국 항공우주국(나사) 계약업체 직원이 달 탐사차(로버) 바퀴를 훔쳐서 페이스북 장터에 2000달러(약 260만원)에 판매하려고 시도하다가 덜미를 잡혔다.미국 텍사스 남부 연방지방검찰청은 3일(현지시간) 보"},{"src":"연합뉴스 국제","title":"엔비디아 \"핵심 인력 이탈을 막아라\"…주식 보상","body":"(서울=연합뉴스) 이성한 기자 = 엔비디아가 주가 급락에 따른 핵심 인력의 이탈을 막기 위해 일부 직원들에게 2년 뒤 현금화할 수 있는 주식 보..."}],"exec27":[{"n":"매일 예약 실행","ms":1},{"n":"운영 설정","ms":19},{"n":"피드 주소 펼치기","ms":1},{"n":"공개 RSS 읽기","ms":1105},{"n":"제목·링크·본문·발행일 추출","ms":207},{"n":"주제와 필수 필드 검사","ms":47},{"n":"요약할 기사 있음?","ms":19},{"n":"발행일 최신순","ms":2},{"n":"최신 기사 1건","ms":1},{"n":"Notion 모드?","ms":4},{"n":"Notion 원문 링크 조회","ms":3563},{"n":"이미 저장한 기사?","ms":4},{"n":"Claude 한국어 요약","ms":4434},{"n":"최대 3줄로 정리","ms":36},{"n":"요약 내용 있음?","ms":5},{"n":"Notion에 저장?","ms":1},{"n":"Antigravity 썸네일 생성","ms":94590},{"n":"Notion 파일 업로드 생성","ms":367},{"n":"업로드 정보 결합","ms":9},{"n":"썸네일 PNG 변환","ms":7},{"n":"Notion 파일 업로드 전송","ms":344},{"n":"Notion 뉴스 행 생성","ms":1126},{"n":"저장 완료","ms":1}]};
+var D={"row":{"title":"미니맥스, 중국산 AI 칩에 최적화한 'M4' 공개...2조7400억 매개변수","lines":["미니맥스가 중국산 AI 반도체에 최적화한 차세대 멀티모달 모델 'M4'를 3일(현지시간) 공개했다.","M4는 전체 2조7400억개, 토큰당 활성 660억개 매개변수의 MoE 모델이며 최대 100만 토큰을 지원한다.","회사 측은 아키텍처와 추론 기술 개선으로 엔비디아 GPU 기반 경쟁 모델을 넘는 처리 효율을 냈다고 밝혔다."],"url":"https://www.aitimes.com/news/articleView.html?idxno=218100","pub":"2026-12-04T08:21:05.000Z","key":"d89d7306ab869bae5c8e678c24701ab79fa50d4800735badc3b0d3c30b98279f","sent":"중립"},"kw":"(?<![a-z])(?:ai|artificial intelligence|llm|openai|anthropic|chatgpt|claude|gemini|copilot|machine learning|deep learning|neural network|generative|agentic)s?(?![a-z])|인공지능|생성형|챗GPT|챗봇|오픈AI|앤트로픽|거대언어모델|대규모언어모델|머신러닝|딥러닝|에이전트|파운데이션 모델|신경망","en":["ai","artificial intelligence","llm","openai","anthropic","chatgpt","claude","gemini","copilot","machine learning","deep learning","neural network","generative","agentic"],"ko":["인공지능","생성형","챗GPT","챗봇","오픈AI","앤트로픽","거대언어모델","대규모언어모델","머신러닝","딥러닝","에이전트","파운데이션 모델","신경망"],"feed":{"total":100,"pass":81,"by":{"The Verge AI":[10,10],"MIT Technology Review AI":[10,10],"AI타임스":[50,47],"ZDNet Korea":[30,14]}},"samples":[{"src":"The Verge AI","title":"Silicon Valley, is this your king?","body":"This guy is a genius? Him? | Bloomberg via Getty Images You know, I was told by a lot of AI-boosters that Jensen Huang was an indispensable genius, that Nvidia - no, the entire AI industry - couldn't possibly do without "},{"src":"MIT Technology Review AI","title":"Rethinking governance for AI at scale","body":"The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without asking them to decipher cryptic signage. A thoughtfully d"},{"src":"AI타임스","title":"미니맥스, 중국산 AI 칩에 최적화한 'M4' 공개...2조7400억 매개변수","body":"미니맥스가 중국산 AI 반도체에 최적화한 2조7400억개 매개변수 규모의 초대형 모델을 선보였다. 미국의 반도체 수출 규제로 첨단 AI 칩 확보가 어려운 상황에서도 모델 아키텍처와 추론 기술 개선을 통해 엔비디아 GPU를 사용하는 경쟁 모델을 뛰어넘는 처리 효율을 구현했다고 밝혔다.미니맥스는 3일(현지시간) 공식 블로그를 통해 차세대 멀티모달 모델 'M4'를 공개했다.M4는 전체 매개변수 2"},{"src":"AI타임스","title":"테슬라 이사회 \"스페이스X와 합병 협상 진전...아직 합의 못 해\"","body":"테슬라 이사회가 스페이스X와의 합병 협상에 진전이 있다고 공식적으로 밝혔다. 그러나 아직 최종 합의에 도달하지 못했으며, 합병 성사 여부도 장담할 수 없다고 설명했다.로빈 덴홀름 테슬라 이사회 의장은 3일(현지시간) 미국 텍사스주 오스틴에서 열린 연례 주주총회에서 \"여러 복잡한 문제를 해결하기 위해 스페이스X 측 및 자문단과 계속 협력하고 있다\"며 \"진전은 있지만 아직 합의에 도달하지 않았고"},{"src":"ZDNet Korea","title":"인텔 'EMIB-T', 내년 양산 본격화...메모리 빅3와 검증 완료","body":"[지디넷코리아]인텔이 대면적 AI 반도체를 위한 최첨단 패키징 'EMIB-T'의 첫 고객사 설계를 마치고, 내년 본격적인 양산에 나선다. 삼성전자·SK하이닉스·마이크론 등 메모리 3사와의 고대역폭메모리(HBM) 검증도 이미 완료한 상황이다. 인텔은 4일 '첨단 패키징 라운드테이블’을 열고 EMIB-T(임베디드 멀티 다이 인터커넥트 브릿지-실리콘관통전극)의 핵심 기술력 및 개발 전략을 공개했다"},{"src":"ZDNet Korea","title":"출시 열흘 앞둔 '실버 팰리스'…AGF 2026 출전 분위기는","body":"[지디넷코리아]엘리멘타가 신작 '실버 팰리스' 정식 출시를 열흘 앞두고 국내 서브컬처 게임 이용자들과 만났다. 게임 시연부터 세계관을 활용한 체험형 콘텐츠까지 마련하며 출시 전 기대감을 높였다. 4일 경기 고양시 일산 킨텍스에서 개막한 'AGF 2026' 실버 팰리스 부스에는 신작을 미리 체험하려는 관람객들의 발길이 이어졌다. 엘리멘타는 이번 행사에 공식 스폰서로 참가해 실버 팰리스를 국내 "}],"exec27":[{"n":"매일 예약 실행","ms":1},{"n":"운영 설정","ms":49},{"n":"피드 주소 펼치기","ms":0},{"n":"공개 RSS 읽기","ms":1851},{"n":"제목·링크·본문·발행일 추출","ms":121},{"n":"주제와 필수 필드 검사","ms":32},{"n":"요약할 기사 있음?","ms":8},{"n":"발행일 최신순","ms":1},{"n":"최신 기사 1건","ms":1},{"n":"Notion 모드?","ms":3},{"n":"Notion 원문 링크 조회","ms":339},{"n":"이미 저장한 기사?","ms":5},{"n":"Claude 한국어 요약","ms":7290},{"n":"최대 3줄로 정리","ms":31},{"n":"요약 내용 있음?","ms":4},{"n":"Notion에 저장?","ms":1},{"n":"Antigravity 썸네일 생성","ms":172298},{"n":"Notion 파일 업로드 생성","ms":513},{"n":"업로드 정보 결합","ms":11},{"n":"썸네일 PNG 변환","ms":13},{"n":"Notion 파일 업로드 전송","ms":1155},{"n":"Notion 뉴스 행 생성","ms":514},{"n":"저장 완료","ms":1}]};
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var h=function(t,c,html){var e=document.createElement(t);if(c)e.className=c;if(html!=null)e.innerHTML=html;return e};
 window.onerror=function(m,s,l,c){var p=$('#errlog');if(p){p.hidden=false;p.textContent+=m+' @'+l+':'+c+'\n'}};
@@ -541,10 +538,10 @@ var P='/Users/mac/Documents/Codyssey/2026-02/4-2_Mission/';
 var ST={ok:'완료',part:'부분 완료',miss:'미완료',na:'해당 없음'};
 
 /* ---------- data ---------- */
-var REQ=[["기능 요구 사항(미션 4장)"],[1,"RSS 피드로 뉴스 자동 수집","ok","<code>운영 설정</code> 노드에 BBC World, 연합뉴스 국제·정치, 경향신문 국제 4개 공개 피드가 있고 오늘 328건이 읽혔습니다. 크롤링은 없습니다."],[2,"매일 설정된 시간에 자동 트리거","ok","<code>매일 예약 실행</code> 노드가 매일 16:00(Asia/Seoul)으로 게시돼 있고, 12월 4일 16:00:12에 <code>trigger</code> 모드로 실제 실행(#168)되어 16:01:57에 성공했습니다. 며칠에 걸친 연속 실행은 아직 관찰하지 못했습니다."],[3,"주제 1건 선택 후 제목·링크·본문 추출","part","추출 로직은 구현됐고 최종 구성이 12월 4일에 두 번 실행됐습니다(#161, #168). <code>핵</code> 키워드는 <code>핵무기</code> 등으로 구체화했지만 328건 중 185건(56%)이 통과해 필터는 느슨합니다. 주제가 “기술 뉴스(예: AI)”가 아니라 국제 정세·정치인 점은 그대로입니다."],[4,"생성형 AI로 3줄 이내 요약","ok","JSON 스키마 <code>maxItems: 3</code>에 워크플로우의 <code>slice(0, 3)</code>이 더해집니다. Notion에 저장된 요약이 3문장 이하입니다."],[5,"협업 도구 DB에 자동 저장","ok","Notion 데이터 소스에 행이 3개 있습니다(12/01 #27, 12/04 15:49 #161, 12/04 16:01 #168)."],[6,"4개 속성에 올바르게 저장","ok","제목 Title, 요약문 Rich text, 원문 링크 URL, 발행일시 Date에 들어갑니다. 최신 행의 발행일시는 <code>2026-12-04T06:57:00+00:00</code>입니다."],[7,"사람의 개입 없이 완료","ok","예약 실행 #168이 트리거부터 저장까지 사람 손 없이 약 106초에 끝났습니다."],[8,"뉴스 없음·오류 처리","ok","0건·중복·빈 요약이 각각 종료 노드로 갈립니다. 실행 #26은 Notion 404에 3번 시도(약 6.9초) 후 실패로 기록됐습니다. 실패 알림은 없습니다."],[9,"중복 저장 방지 키","ok","원문 링크의 SHA-256을 <code>기사 키</code>로 저장합니다. 실행 #28·#29는 모델 호출 없이 <code>skipped_duplicate</code>로 끝났습니다."],[10,"요약 호출은 기사 1건당 1회","ok","중복 확인이 요약 앞에 있습니다. 실행 #28·#29에서 요약 노드는 실행되지 않았습니다."],[11,"재시도 최대 2회","ok","RSS·Notion 조회·요약·썸네일 4개 노드가 <code>maxTries: 3</code>(최초 1 + 재시도 2), 대기 3초입니다. 저장 노드는 중복 행 방지를 위해 0회입니다."],[12,"보너스 1 · 썸네일 자동 생성","part","12월 4일 두 행의 썸네일이 0바이트 파일이라 Notion에서 보이지 않았습니다(agy가 파일을 만들지 않음). Codex 대체와 빈 이미지 차단을 넣었고, 두 행에는 생성한 썸네일(1,016,051·682,126바이트)을 다시 붙여 내려받아 확인했습니다. 새 기사로 워크플로우 전체를 다시 도는 확인은 다음 실행에서 합니다."],[13,"보너스 2 · 감성 분석 태그","ok","요약 호출 한 번에 <code>sentiment</code>를 같이 받아 <code>감성</code> 선택 속성에 넣습니다. 최신 행은 “부정”입니다."],["최종 결과물 (미션 2장)"],[14,"워크플로우 구조 스크린샷","ok","<code>/Users/mac/Documents/Codyssey/2026-02/4-2_Mission/워크플로우구조.png</code>를 현재 게시본 기준으로 다시 만들었습니다(6단계 묶음, 재시도·분기·Codex 대체 표시)."],[15,"단계별 역할·연결 설명 문서","ok","<code>/Users/mac/Documents/Codyssey/2026-02/4-2_Mission/워크플로우설명.md</code>는 현재 JSON의 노드 이름·순서와 일치하고 필드 매핑 표가 있습니다."],[16,"노션 DB 페이지 (보기 권한 공유)","part","DB 링크를 README에 적었습니다. 공개 공유(Share → Publish)는 Notion에서 직접 켜야 하고 API로는 켤 수 없습니다."],[17,"노션 저장 결과 캡처 <span class=\"mono\">노션DB저장결과.png</span>","miss","파일이 없습니다. 이 맥의 화면 캡처와 Notion 로그인 세션을 쓸 수 없어 직접 찍지 못했습니다. 공유 후 행이 보이는 화면을 캡처해 넣어야 합니다."],[18,"README (과정·필터 기준과 이유·에러 정책·도구·링크)","ok","필터 기준의 선택 이유를 추가하고, 검증 결과를 실제 증거(Notion 저장, 예약 실행 #168, 썸네일 점검)에 맞췄고, 상태 문구를 정리했습니다."],[19,"코랩 세션 리포트 <span class=\"mono\">코랩세션리포트.md</span>","part","2장, 3-1, 3-2, 4-1, 4-3 앞 두 행, 6장을 현재 구성에 맞춰 채웠습니다. 이름·조, 조원과의 질문·답변(3-3, 4-2), 5장, 4-3 마지막 행은 실제 세션에서 씁니다."],[20,"GitHub 저장소 업로드와 URL 제출","miss","아직 올리지 않았습니다. 웹 업로드는 .gitignore를 무시하므로 <code>.env</code>와 실명이 보이는 스크린샷은 빼고 파일을 골라 올려야 합니다."],[21,"워크플로우 내보내기 JSON (선택)","ok","현재 게시본(노드 29개, 16:00, Codex 대체 반영 이후 빈 이미지 차단)과 같고 키·토큰 값이 없습니다(<code>$env</code> 참조만)."],[22,"세미나리포트.md (구조 예시)","na","선택 항목이고 <code>미션수행보고서.md</code>가 같은 역할을 합니다."],["제약 · 보안 (미션 6장)"],[23,"자동화 툴 이름 명시","ok","README 상단에 n8n, Docker Compose, Claude Code CLI, Antigravity CLI(agy), Codex CLI, Notion API가 있습니다."],[24,"OpenAI 또는 이에 준하는 모델","ok","요약은 Claude Haiku, 썸네일은 Antigravity(agy)와 대체용 Codex CLI를 각각 구독 OAuth로 호출합니다. 브리지가 <code>ANTHROPIC_*</code>·<code>GEMINI_*</code>·<code>GOOGLE_*</code>·<code>OPENAI_*</code>·API 키 환경 변수를 자식 프로세스에 넘기지 않습니다."],[25,"RSS 없는 사이트 크롤링 금지","ok","RSS 4종만 읽고 원문 페이지는 받지 않습니다."],[26,"무한 루프 트리거 금지","ok","일 1회, 동시 실행 1개입니다. 검증용 워크플로우 12개(10초 주기 포함)는 모두 게시 해제 상태입니다."],[27,"키·토큰 보관과 마스킹","part","문서·JSON·이미지에 키가 없고 <code>.env</code>는 .gitignore에 있습니다. 미사용 Tavily 키는 compose와 예시 파일에서 뺐지만 <code>.env</code>에는 남아 있고, GitHub 웹 업로드는 .gitignore를 무시하며, 한 스크린샷에 실명이 보입니다."]];
-var LACK=[["B1","mid","실패 알림이 없습니다","미션 예시는 “재시도 → 로그/스킵 → 알림”입니다. 이 구현은 n8n 실행 기록만 보고 오류 워크플로우도 없어서 예약 실행이 실패해도 화면을 열기 전에는 모릅니다."],["B2","lo","예약 실행은 한 번만 관찰했습니다","12월 4일 16:00 예약 실행(#168)은 성공했습니다. 12월 2·3일 09:00에는 실행이 없었고 원인은 가리지 못했습니다. 매일 반복되는지는 다음 날부터 봐야 합니다."],["B4","lo","이 컴퓨터가 켜져 있어야 동작합니다","n8n도 로컬 Docker, 요약·썸네일도 <span class=\"mono\">127.0.0.1:11435</span>의 브리지입니다. 절전 상태이면 예약 실행이 빠질 수 있습니다."],["B5","lo","썸네일 대체까지 합친 시간이 노드 제한에 가깝습니다","agy 75초 + Codex 70초 = 145초로 노드 제한 150초 안에 맞췄습니다. 그 사이 재시도 2회까지 최악이면 워크플로우 제한 600초를 넘을 수 있습니다."],["B7","mid","새 기사로 전체 경로를 다시 확인하지 못했습니다","수정한 썸네일 경로(Codex 대체, 빈 이미지 차단)는 브리지와 Notion 업로드를 각각 확인했지만, 새 기사가 들어오는 다음 실행에서 한 번에 확인해야 합니다."]];
-var WRONG=[["E2","hi","미션 문구와 주제가 어긋납니다","미션 4장은 “기술 뉴스”, 예시 주제는 AI입니다. 현재는 국제 정세·정치입니다(연합뉴스 정치 피드는 국내 정치가 대부분). Notion DB 이름 “AI 뉴스 요약”, 테이블 <span class=\"mono\">ai_news_digest</span>는 AI 그대로입니다. 분야 변경이 지시였다면 이름과 문서를 맞추고, 아니었다면 되돌려야 합니다. 판단은 사용자에게 있습니다."],["E5","mid","필터가 거의 걸러 내지 못합니다","<code>핵</code>을 <code>핵무기</code>·<code>핵실험</code> 등으로 구체화해 “핵심 인력” 기사는 걸리지 않습니다. 그래도 328건 중 185건(56%)이 통과합니다(고치기 전 187건). 정부·정치 같은 넓은 낱말이 대부분을 통과시킵니다. 아래 시험기에서 직접 확인할 수 있습니다."],["E6","mid","키·개인정보 노출 위험","① GitHub 웹 Upload files는 .gitignore를 적용하지 않아 폴더째 올리면 <span class=\"mono\">.env</span>의 Notion 토큰이 올라갑니다. ② <span class=\"mono\">TAVILY_API_KEY</span>는 compose.yaml과 .env.example에서 뺐지만 .env에는 남아 있습니다. ③ 12/1 스크린샷 한 장에 실명이 보입니다."],["E8","lo","미션과 관계없는 파일","<span class=\"mono\">comic/news_4cut.png</span>은 어떤 문서에서도 언급되지 않고, 트랙B 코랩 원본 양식은 <span class=\"mono\">코랩세션리포트.md</span>와 중복입니다."],["E9","hi","썸네일이 Notion에서 보이지 않았습니다 (수정함)","12월 4일 15:47·16:00 실행에서 agy가 <span class=\"mono\">SUCCESS</span>를 돌려주고도 파일을 만들지 않았고, 빈 문자열이 0바이트 파일로 업로드돼 행에 붙었습니다. Codex 대체와 빈 이미지 차단을 넣고 두 행에 새 썸네일을 다시 붙였습니다."]];
-var STEPS=[["노션DB저장결과.png 캡처 + 보기 링크 공유","Notion에서 DB를 Share → Publish로 공개하고, 행과 썸네일이 보이는 화면을 캡처해 노션DB저장결과.png로 저장합니다. 이름·이메일은 가립니다.","P1","20분","--rose"],["GitHub 업로드 전 제외 파일 정리","웹 업로드는 .gitignore를 보지 않습니다. .env, 실명이 보이는 스크린샷, 미사용 파일을 빼고 파일을 직접 골라 올립니다.","P1","10분","--rose"],["수집 주제 결정","미션 문구대로 AI·기술로 되돌릴지, 국제 정세·정치로 확정할지 정하고 Notion DB 이름과 문서를 맞춥니다.","P1","20분","--rose"],["다음 예약 실행에서 썸네일 확인","새 기사가 들어오는 다음 16:00 실행에서 썸네일이 Notion에 보이는지, 대체 경로가 필요했는지 확인합니다.","P2","하루","--amber"],["코랩 세션 후 리포트 완성, 저장소 URL 제출","이름·조, 3-3, 4-2, 5장, 4-3 마지막 행은 조원과 만나서 씁니다.","P2","세션 후","--amber"],["예약 실행 연속 관찰","컴퓨터 절전으로 실행이 빠지는지 며칠 지켜봅니다.","P3","며칠","--cyan"],["(권장) 실패 알림 + 필터 강화","오류 워크플로우로 실패를 알리고, 넓은 키워드를 줄여 통과율을 낮춥니다.","P3","40분","--cyan"]];
+var REQ=[["기능 요구 사항(미션 4장)"],[1,"RSS 피드로 기술 뉴스 자동 수집","ok","<code>운영 설정</code> 노드의 공개 피드 4개(The Verge AI, MIT Technology Review AI, AI타임스, ZDNet Korea)에서 실행 #179가 100건을 읽었습니다. 크롤링은 없습니다."],[2,"매일 설정된 시간에 자동 트리거","ok","<code>매일 예약 실행</code> 노드가 매일 16:00(Asia/Seoul)으로 게시돼 있습니다. 예약 실행은 12월 4일 16:00 #168에서 확인했습니다. 수집 주제를 바꾸기 전의 실행이며 트리거 설정은 같습니다."],[3,"주제 1건 선택 후 제목·링크·본문 추출","ok","AI 키워드에 100건 중 81건이 통과하고 발행일이 가장 최근인 1건을 고릅니다."],[4,"생성형 AI로 3줄 이내 요약","ok","JSON 스키마 <code>maxItems: 3</code>과 <code>slice(0, 3)</code>을 함께 둡니다. 최신 행의 요약은 3줄입니다."],[5,"협업 도구 DB에 자동 저장","ok","실행 #179가 Notion에 행을 만들었습니다."],[6,"4개 속성에 올바르게 저장","ok","제목 Title, 요약문 Rich text, 원문 링크 URL, 발행일시 Date에 들어갑니다."],[7,"사람의 개입 없이 완료","ok","워크플로우가 수집부터 저장까지 중간 입력 없이 끝납니다(#179, 예약 실행 #168)."],[8,"뉴스 없음·오류 처리","ok","0건·중복·빈 요약이 각각 종료 노드로 갈립니다. 실행 #178은 피드 403에 <code>공개 RSS 읽기</code>에서 재시도 후 실패로 기록됐습니다."],[9,"중복 저장 방지 키","ok","원문 링크의 SHA-256을 <code>기사 키</code>로 저장합니다. 실행 #180은 <code>skipped_duplicate</code>로 끝났습니다."],[10,"요약 호출은 기사 1건당 1회","ok","중복 확인이 요약 앞에 있어 #180에서는 요약 노드가 실행되지 않았습니다."],[11,"재시도 최대 2회","ok","RSS·Notion 조회·요약·썸네일 노드가 <code>maxTries: 3</code>, 대기 3초입니다. 저장 노드는 0회입니다."],[12,"보너스 1 · 썸네일 자동 생성","ok","실행 #179가 Antigravity(agy)로 만든 1200×630 PNG(1,177,362바이트)를 커버와 썸네일 속성에 저장했습니다."],[13,"보너스 2 · 감성 분석 태그","ok","요약 호출에서 <code>sentiment</code>를 함께 받아 <code>감성</code> 속성에 넣습니다."],["최종 결과물 (미션 2장)"],[14,"워크플로우 구조 스크린샷","ok","n8n 편집 화면 캡처 <code>워크플로우구조.png</code>."],[15,"단계별 역할·연결 설명 문서","ok","<code>워크플로우설명.md</code>."],[16,"노션 DB 페이지 (보기 권한 공유)","ok","게시한 보기 링크를 README에 적었고 로그인 없이 열리는 것을 확인했습니다."],[17,"노션 저장 결과 캡처","ok","<code>노션DB저장결과.png</code>."],[18,"README (과정·필터 기준과 이유·에러 정책·도구·링크)","ok","<code>README.md</code>."],[19,"코랩 세션 리포트","ok","<code>코랩세션리포트.md</code>."],[20,"GitHub 저장소 업로드와 URL 제출","part","저장소에는 이전 버전이 올라가 있고 현재 버전은 올리기 전입니다."],[21,"워크플로우 내보내기 JSON (선택)","ok","게시본과 같은 설정이며 키·토큰 값이 없습니다(<code>$env</code> 참조)."],[22,"세미나리포트.md (구조 예시)","ok","<code>세미나리포트.md</code>."],["제약 · 보안 (미션 6장)"],[23,"자동화 툴 이름 명시","ok","README에 적었습니다."],[24,"OpenAI 또는 이에 준하는 모델","ok","요약은 Claude Haiku, 썸네일은 Antigravity(대체 Codex CLI)를 구독 OAuth로 호출합니다."],[25,"RSS 없는 사이트 크롤링 금지","ok","RSS만 읽고 원문 페이지는 받지 않습니다. 요청을 거절한 TechCrunch 피드는 뺐습니다."],[26,"무한 루프 트리거 금지","ok","일 1회, 동시 실행 1개입니다."],[27,"키·토큰 보관과 마스킹","ok","문서·JSON·이미지에 키와 토큰이 없고 <code>.env</code>는 .gitignore에 있습니다."]];
+var LACK=[["B1","mid","실패 알림이 없습니다","실패는 n8n 실행 기록에만 남습니다. 오류 워크플로우를 두면 화면을 열지 않아도 알 수 있습니다."],["B2","lo","예약 실행 관찰이 한 번입니다","12월 2·3일에는 예약 실행 기록이 없습니다. 컴퓨터와 n8n, 브리지가 켜져 있어야 동작합니다."],["B3","lo","썸네일 단계가 오래 걸립니다","실행 #179에서 썸네일 호출이 172초였습니다. 워크플로우 제한은 600초입니다."]];
+var WRONG=[["E1","lo","필터의 통과 폭이 넓습니다","AI 전문 피드가 대부분이라 100건 중 81건(81%)이 통과합니다. 종합 IT 피드인 ZDNet Korea는 30건 중 14건입니다."]];
+var STEPS=[["현재 버전을 GitHub에 올리기","두 저장소의 파일을 현재 버전으로 바꿉니다.","P1","10분","--rose"],["16:00 예약 실행 확인","AI 주제로 바꾼 뒤의 예약 실행이 Notion에 저장되는지 봅니다.","P2","하루","--amber"],["실패 알림 추가","오류 워크플로우를 연결합니다.","P3","30분","--cyan"]];
 var POLICY=[
 ['RSS 0건 · 필터 통과 0건','skipped_no_match로 정상 종료','기사 없음은 오류가 아니고, 요약·저장 호출을 생략해 비용을 막습니다.','--lime','check'],
 ['원문 링크 일치','skipped_duplicate로 정상 종료','같은 기사가 두 번 저장되고 두 번 요약되는 것을 막습니다. Notion은 링크의 SHA-256을 비교합니다.','--cyan','hash'],
@@ -558,7 +555,7 @@ var STACK=[
 ['Claude Haiku','claude -p 구독 OAuth · API 키 미사용 · 로컬 브리지 11435','--amber','spark'],
 ['Notion API','2025-09-03 · data_sources 조회 · file_uploads · pages','--violet','notion'],
 ['Antigravity agy · Codex','구독 OAuth · 이미지 생성 · agy 실패 시 Codex CLI로 대체','--orange','spark'],
-['공개 RSS 4종','BBC World · 연합뉴스 국제·정치 · 경향신문 국제','--lime','rss'],
+['공개 RSS 4종','The Verge AI · MIT Technology Review AI · AI타임스 · ZDNet Korea','--lime','rss'],
 ['launchd','브리지 상시 실행(KeepAlive) · 컴퓨터가 켜져 있어야 함','--teal','term']
 ];
 var STAGES=[
@@ -572,14 +569,14 @@ var MAPL=[['title','제목'],['AI 요약 · 3줄','요약'],['link','원문 링�
 var MAPR=[['제목','Title',0],['감성','Select',5],['기사 키','Rich text',3],['요약문','Rich text',1],['원문 링크','URL',2],['발행일시','Date',4],['썸네일 + 커버','Files',6]];
 var DELIV=[
 ['01','자동화 워크플로우','매일 자동 실행 + 구조 스크린샷 + 단계별 설명 문서','ok'],
-['02','노션 데이터베이스 페이지','제목·요약문·원문 링크·발행일시가 저장된 DB, 보기 권한 링크, 저장 결과 캡처','part'],
+['02','노션 데이터베이스 페이지','제목·요약문·원문 링크·발행일시가 저장된 DB, 보기 링크, 저장 결과 캡처','ok'],
 ['03','README(기획서)','작업 과정, 필터 기준과 이유, 에러 정책과 이유, 도구 이름, 노션 보기 링크','ok'],
-['04','코랩 세션 리포트','조원과 서로의 방법을 비교하며 채운 질문지 · 코랩세션리포트.md','part'],
-['05','GitHub 저장소 URL','산출물을 올리고 저장소 URL을 제출','miss']
+['04','코랩 세션 리포트','조원과 서로의 방법을 비교하며 채운 질문지 · 코랩세션리포트.md','ok'],
+['05','GitHub 저장소 URL','산출물을 올리고 저장소 URL을 제출','part']
 ];
-var EXECS=[[1,'11-23','13:59','manual','e'],[2,'11-23','14:03','manual','e'],[3,'11-23','14:05','manual','e'],[9,'11-23','14:07','manual','s'],[10,'11-23','14:09','manual','s'],[20,'11-23','14:18','manual','s'],[21,'12-01','18:14','cli','e'],[24,'12-01','18:24','cli','s'],[25,'12-01','18:24','cli','s'],[26,'12-01','18:33','cli','e'],[27,'12-01','18:36','cli','s'],[28,'12-01','18:37','cli','s'],[29,'12-01','19:19','manual','s'],[161,'12-04','15:47','cli','s'],[168,'12-04','16:00','trigger','s']];
+var EXECS=[[27,"12-01","18:36","cli","s"],[28,"12-01","18:37","cli","s"],[161,"12-04","15:47","cli","s"],[168,"12-04","16:00","trigger","s"],[177,"12-04","17:33","cli","e"],[178,"12-04","17:33","cli","e"],[179,"12-04","17:34","cli","s"],[180,"12-04","17:37","cli","s"]];
 var PATHS=[
-['README.md','ok'],['워크플로우설명.md','ok'],['워크플로우구조.png','ok'],['워크플로우내보내기.json','ok'],['로컬DB저장결과.png','part'],['미션수행보고서.md','ok'],['코랩세션리포트.md','part'],['노션DB저장결과.png','miss']
+['README.md','ok'],['워크플로우설명.md','ok'],['워크플로우구조.png','ok'],['워크플로우내보내기.json','ok'],['노션DB저장결과.png','ok'],['코랩세션리포트.md','ok'],['세미나리포트.md','ok']
 ];
 var USE='<svg class="ic" aria-hidden="true"><use href="#i-';
 function svg(n){return USE+n+'"/></svg>'}
@@ -593,7 +590,7 @@ var pctOk=Math.round(C.ok/total*100);
 $('#heroVerdict').innerHTML=[['ok','완료'],['part','부분'],['miss','미완료'],['na','해당 없음']].map(function(a){return '<div class="vchip '+a[0]+'"><b>'+C[a[0]]+'</b>'+a[1]+'</div>'}).join('');
 $('#heroTitle').textContent=D.row.title;
 $('#heroLines').innerHTML=D.row.lines.map(function(l){return '<li>'+l.replace(/</g,'&lt;')+'</li>'}).join('');
-var K=[[29,'','노드','n8n 워크플로우 29개','--cyan'],[4,'','공개 RSS 피드','BBC · 연합 · 경향','--orange'],[3,'줄','이내 요약','기사 1건당 모델 호출 1회','--amber'],[2,'회','재시도 상한','최초 시도 포함 최대 3회','--violet'],[106,'초','예약 실행 #168 소요','16:00 트리거부터 Notion 저장까지','--lime'],[56,'%','필터 통과율','오늘 피드 328건 중 185건','--rose']];
+var K=[[29,'','노드','n8n 워크플로우 29개','--cyan'],[4,'','공개 RSS 피드','AI · 기술 뉴스','--orange'],[3,'줄','이내 요약','기사 1건당 모델 호출 1회','--amber'],[2,'회','재시도 상한','최초 시도 포함 최대 3회','--violet'],[184,'초','실행 #179 소요','수집부터 Notion 저장까지','--lime'],[81,'%','필터 통과율','피드 100건 중 81건','--rose']];
 $('#kpis').innerHTML=K.map(function(k,i){return '<div class="kpi rv" style="--c:var('+k[4]+');--d:'+i+'"><div class="num"><span data-count="'+k[0]+'">0</span><small>'+k[1]+'</small></div><p><b style="color:var(--ink)">'+k[2]+'</b><br>'+k[3]+'</p></div>'}).join('');
 
 /* chaos tabs */
@@ -625,8 +622,8 @@ var seq=0;setInterval(function(){if(!box.classList.contains('in')&&!document.doc
 
 /* result: notion table / gallery */
 (function(){var r=D.row;var d=new Date(r.pub);var kst=new Date(d.getTime()+9*3600*1000).toISOString().replace('T',' ').slice(0,16);
-$('#ndbRow').innerHTML='<td style="min-width:200px"><b>'+r.title+'</b></td><td><span class="tag sel">'+r.sent+'</span></td><td style="min-width:300px"><ul style="margin:0;padding-left:16px">'+r.lines.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></td><td class="k" style="min-width:160px">'+r.url+'</td><td class="mono" style="font-size:12px;white-space:nowrap">'+kst+' KST</td><td class="k">'+r.key+'</td><td><img src="assets/notion-thumbnail-0701.png" alt="" width="120" height="63" style="border-radius:8px"></td>';
-$('#ndbG').innerHTML='<div class="card3 nrow" style="max-width:420px"><div class="thumb"><img src="assets/notion-thumbnail-0701.png" alt=""></div><div class="bd"><div class="tagrow"><span class="tag sel">'+r.sent+'</span><span class="tag">'+kst+' KST</span></div><h3>'+r.title+'</h3><ul>'+r.lines.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div></div>';
+$('#ndbRow').innerHTML='<td style="min-width:200px"><b>'+r.title+'</b></td><td><span class="tag sel">'+r.sent+'</span></td><td style="min-width:300px"><ul style="margin:0;padding-left:16px">'+r.lines.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></td><td class="k" style="min-width:160px">'+r.url+'</td><td class="mono" style="font-size:12px;white-space:nowrap">'+kst+' KST</td><td class="k">'+r.key+'</td><td><img src="assets/thumbnail-tech.png" alt="" width="120" height="63" style="border-radius:8px"></td>';
+$('#ndbG').innerHTML='<div class="card3 nrow" style="max-width:420px"><div class="thumb"><img src="assets/thumbnail-tech.png" alt=""></div><div class="bd"><div class="tagrow"><span class="tag sel">'+r.sent+'</span><span class="tag">'+kst+' KST</span></div><h3>'+r.title+'</h3><ul>'+r.lines.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div></div>';
 function setv(g){$('#vTable').setAttribute('aria-pressed',!g);$('#vGal').setAttribute('aria-pressed',g);$('#ndbT').classList.toggle('off',g);$('#ndbG').classList.toggle('on',g)}
 $('#vTable').onclick=function(){setv(false)};$('#vGal').onclick=function(){setv(true)};})();
 
@@ -634,10 +631,10 @@ $('#vTable').onclick=function(){setv(false)};$('#vGal').onclick=function(){setv(
 (function(){var tot=D.exec27.reduce(function(a,b){return a+b.ms},0);$('#wfTotal').textContent=(tot/1000).toFixed(1)+'초';var acc=0;$('#wf').innerHTML=D.exec27.map(function(n){var s=acc/tot*100,w=Math.max(n.ms/tot*100,.6);acc+=n.ms;var c=/Claude/.test(n.n)?'var(--amber)':/Notion/.test(n.n)?'var(--violet)':'var(--cyan)';return '<div class="wfr"><span class="nm" title="'+n.n+'">'+n.n+'</span><div class="tr"><i style="left:'+s+'%;width:'+w+'%;--c:'+c+'"></i></div><span class="ms">'+n.ms+'ms</span></div>'}).join('')})();
 
 /* timeline */
-(function(){var days=['11-23','11-24','11-25','11-26','11-27','11-28','11-29','11-30','12-01','12-02','12-03','12-04'];var out='';days.forEach(function(d){var ex=EXECS.filter(function(e){return e[1]===d});var dots=ex.map(function(e){return '<span class="dot '+(e[4]==='e'?'e':'')+'" tabindex="0" data-t="#'+e[0]+' · '+e[2]+' · '+e[3]+' · '+(e[4]==='e'?'오류':'성공')+'"></span>'}).join('');var extra='';if(d==='12-01')extra='<div class="pubmark">게시 19:27</div>';if(d==='12-04')extra='<div class="pubmark">16:00 예약 ✓</div>';if(d==='12-02'||d==='12-03')extra='<div class="tick">09:00<br>실행 0</div>';out+='<div class="tlday"><div class="dt">'+d+'</div><div class="dots">'+dots+'</div><div style="margin-top:auto">'+extra+'</div></div>'});$('#tl').innerHTML=out})();
+(function(){var days=['12-01','12-02','12-03','12-04'];var out='';days.forEach(function(d){var ex=EXECS.filter(function(e){return e[1]===d});var dots=ex.map(function(e){return '<span class="dot '+(e[4]==='e'?'e':'')+'" tabindex="0" data-t="#'+e[0]+' · '+e[2]+' · '+e[3]+' · '+(e[4]==='e'?'오류':'성공')+'"></span>'}).join('');var extra='';out+='<div class="tlday"><div class="dt">'+d+'</div><div class="dots">'+dots+'</div><div style="margin-top:auto">'+extra+'</div></div>'});$('#tl').innerHTML=out})();
 
 /* paths + lightbox */
-$('#paths').innerHTML=PATHS.map(function(p){return '<div class="pth"><span>'+P+p[0]+'</span><span class="badge '+p[1]+'">'+(p[0]==='노션DB저장결과.png'?'없음':ST[p[1]])+'</span></div>'}).join('');
+$('#paths').innerHTML=PATHS.map(function(p){return '<div class="pth"><span>'+P+p[0]+'</span><span class="badge '+p[1]+'">'+ST[p[1]]+'</span></div>'}).join('');
 (function(){var lb=$('#lb'),im=$('img',lb);$$('[data-zoom]').forEach(function(f){f.addEventListener('click',function(){im.src=f.dataset.zoom;lb.classList.add('on')})});lb.addEventListener('click',function(){lb.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')})})();
 
 /* verify */
@@ -655,7 +652,7 @@ window.__verifyAnim=function(){$$('#donut .seg').forEach(function(c){c.setAttrib
 window.__pctOk=pctOk;})();
 
 /* next steps */
-(function(){var key='b42-steps';var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+(function(){var key='b42-steps-v2';var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
 function render(){var done=0;$('#road').innerHTML=STEPS.map(function(s,i){var c=!!saved[i];if(c)done++;return '<div class="step '+(c?'chk':'')+'" data-i="'+i+'" role="checkbox" aria-checked="'+c+'" tabindex="0" style="--c:var('+s[4]+')"><div><h4>'+(i+1)+'. '+s[0]+'</h4><p>'+s[1]+'</p></div><div class="meta"><span class="badge '+(s[2]==='P1'?'miss':s[2]==='P2'?'part':'ok')+'">'+s[2]+'</span><span class="tag">예상 '+s[3]+'</span></div></div>'}).join('');$('#pgTxt').textContent=done+' / '+STEPS.length;$('#pgBar').style.width=(done/STEPS.length*100)+'%';
 $$('.step').forEach(function(e){function t(){saved[e.dataset.i]=!saved[e.dataset.i];try{localStorage.setItem(key,JSON.stringify(saved))}catch(x){}render()}e.addEventListener('click',t);e.addEventListener('keydown',function(k){if(k.key===' '||k.key==='Enter'){k.preventDefault();t()}})})}
 render()})();
@@ -675,32 +672,32 @@ var KC={trigger:'#a6f06a',set:'#4dd6ff',rss:'#ff9a52',logic:'#a08cff',http:'#ffb
 var KL={trigger:'Trigger',set:'Edit Fields',rss:'RSS Read',logic:'If / Filter',http:'HTTP Request',table:'Data Table',exit:'종료',fail:'Stop and Error',sort:'Sort / Limit'};
 var N=[
 {id:'t1',n:'매일 예약 실행',k:'trigger',x:30,y:52,no:1,d:'하루 간격, 16시 0분. 워크플로우 시간대가 Asia/Seoul이라 한국 시간 오후 4시에 시작합니다.',cfg:'interval: days=1, triggerAtHour=16',ms:1},
-{id:'t2',n:'수동 검증',k:'trigger',x:30,y:128,d:'예약을 기다리지 않고 한 번 돌려 보는 검증용 트리거입니다. 같은 운영 설정으로 이어집니다.',cfg:'manualTrigger',ms:2},
-{id:'cfg',n:'운영 설정',k:'set',x:220,y:89,no:2,d:'피드 URL 4개, 키워드 정규식, 요약 브리지 주소, 저장 모드(local/notion), Notion 주소를 한곳에 모았습니다. 값은 환경 변수에서 읽습니다.',cfg:'feedUrls · keywords · modelUrl · storage',ms:45},
-{id:'split',n:'피드 주소 펼치기',k:'set',x:410,y:89,no:3,d:'피드 주소 배열을 주소 하나당 항목 하나로 나눕니다. 12/1 19:27에 추가된 노드라 실행 기록에는 없습니다.',cfg:'splitOut: feedUrls',ms:null},
-{id:'rss',n:'공개 RSS 읽기',k:'rss',x:600,y:89,no:4,d:'각 주소의 공개 RSS를 읽어 한 흐름으로 합칩니다. 웹 크롤링은 하지 않습니다.',cfg:'retryOnFail · maxTries 3 · wait 3s',ms:81},
-{id:'ext',n:'제목·링크·본문·발행일 추출',k:'set',x:790,y:89,no:5,d:'링크의 #프래그먼트 제거, HTML 태그·공백 정리, 본문 6,000자 제한, 발행일을 UTC ISO 8601로 정규화합니다.',cfg:'title · url · body · published · categories',ms:28},
-{id:'flt',n:'주제와 필수 필드 검사',k:'logic',x:980,y:89,no:6,d:'제목·링크·본문·발행일이 있고 키워드 정규식에 걸린 기사만 통과시킵니다.',cfg:'RegExp(keywords, "i").test(title+categories+body)',ms:12},
-{id:'any',n:'요약할 기사 있음?',k:'logic',x:1170,y:89,no:7,d:'통과한 기사가 하나라도 있으면 true, 없으면 false로 갈립니다.',cfg:'If',ms:3},
-{id:'exit_none',n:'정상 종료 · 기사 없음',k:'exit',x:1360,y:89,d:'skipped_no_match 상태를 남기고 정상 종료합니다. 요약·저장 호출은 하지 않습니다.',cfg:'status = skipped_no_match',ms:3},
+{id:'t2',n:'수동 검증',k:'trigger',x:30,y:128,d:'예약을 기다리지 않고 한 번 돌려 보는 검증용 트리거입니다. 같은 운영 설정으로 이어집니다.',cfg:'manualTrigger',ms:null},
+{id:'cfg',n:'운영 설정',k:'set',x:220,y:89,no:2,d:'피드 URL 4개, 키워드 정규식, 요약 브리지 주소, 저장 모드(local/notion), Notion 주소를 한곳에 모았습니다. 값은 환경 변수에서 읽습니다.',cfg:'feedUrls · keywords · modelUrl · storage',ms:49},
+{id:'split',n:'피드 주소 펼치기',k:'set',x:410,y:89,no:3,d:'피드 주소 배열을 주소 하나당 항목 하나로 나눕니다.',cfg:'splitOut: feedUrls',ms:0},
+{id:'rss',n:'공개 RSS 읽기',k:'rss',x:600,y:89,no:4,d:'각 주소의 공개 RSS를 읽어 한 흐름으로 합칩니다. 웹 크롤링은 하지 않습니다.',cfg:'retryOnFail · maxTries 3 · wait 3s',ms:1851},
+{id:'ext',n:'제목·링크·본문·발행일 추출',k:'set',x:790,y:89,no:5,d:'링크의 #프래그먼트 제거, HTML 태그·공백 정리, 본문 6,000자 제한, 발행일을 UTC ISO 8601로 정규화합니다.',cfg:'title · url · body · published · categories',ms:121},
+{id:'flt',n:'주제와 필수 필드 검사',k:'logic',x:980,y:89,no:6,d:'제목·링크·본문·발행일이 있고 키워드 정규식에 걸린 기사만 통과시킵니다.',cfg:'RegExp(keywords, "i").test(title+categories+body)',ms:32},
+{id:'any',n:'요약할 기사 있음?',k:'logic',x:1170,y:89,no:7,d:'통과한 기사가 하나라도 있으면 true, 없으면 false로 갈립니다.',cfg:'If',ms:8},
+{id:'exit_none',n:'정상 종료 · 기사 없음',k:'exit',x:1360,y:89,d:'skipped_no_match 상태를 남기고 정상 종료합니다. 요약·저장 호출은 하지 않습니다.',cfg:'status = skipped_no_match',ms:null},
 {id:'srt',n:'발행일 최신순',k:'sort',x:30,y:340,no:8,d:'발행일 내림차순으로 정렬합니다.',cfg:'Sort: published desc',ms:1},
-{id:'lim',n:'최신 기사 1건',k:'sort',x:220,y:340,no:9,d:'첫 항목 하나만 다음 단계로 넘깁니다. 이 한 건이 오늘의 기사입니다.',cfg:'Limit: 1',ms:0},
+{id:'lim',n:'최신 기사 1건',k:'sort',x:220,y:340,no:9,d:'첫 항목 하나만 다음 단계로 넘깁니다. 이 한 건이 오늘의 기사입니다.',cfg:'Limit: 1',ms:1},
 {id:'nm',n:'Notion 모드?',k:'logic',x:410,y:340,no:10,d:'저장소를 고릅니다. true면 Notion, false면 n8n 로컬 데이터 테이블입니다.',cfg:'storage === "notion"',ms:3},
-{id:'nlook',n:'Notion 원문 링크 조회',k:'http',x:600,y:296,no:11,d:'원문 링크의 SHA-256을 기사 키 속성에서 조회합니다. 404 같은 실패는 3초 간격으로 2회 재시도합니다.',cfg:'POST /v1/data_sources/{id}/query · maxTries 3',ms:318},
+{id:'nlook',n:'Notion 원문 링크 조회',k:'http',x:600,y:296,no:11,d:'원문 링크의 SHA-256을 기사 키 속성에서 조회합니다. 404 같은 실패는 3초 간격으로 2회 재시도합니다.',cfg:'POST /v1/data_sources/{id}/query · maxTries 3',ms:339},
 {id:'llook',n:'로컬 원문 링크 조회',k:'table',x:600,y:384,d:'로컬 모드에서 n8n 데이터 테이블의 url 열을 조회합니다.',cfg:'Data Table: ai_news_digest',ms:null},
 {id:'dup',n:'이미 저장한 기사?',k:'logic',x:790,y:340,no:12,d:'조회 결과가 있으면 true. 모델을 부르기 전에 걸러서 비용과 중복을 함께 막습니다.',cfg:'If: 조회 결과 존재',ms:5},
-{id:'exit_dup',n:'정상 종료 · 중복',k:'exit',x:790,y:424,d:'skipped_duplicate 상태를 남기고 종료합니다. 요약 호출 0회, 저장 0행.',cfg:'status = skipped_duplicate',ms:3},
-{id:'claude',n:'Claude 한국어 요약',k:'http',x:980,y:340,no:13,d:'제목과 본문을 로컬 브리지로 한 번 보냅니다. 브리지는 구독 OAuth의 claude -p(Haiku)를 도구 없이 호출해 3문장 이하 요약과 감성을 JSON으로 받습니다.',cfg:'POST :11435/summarize · timeout 150s · maxTries 3',ms:5460},
-{id:'trim',n:'최대 3줄로 정리',k:'set',x:1170,y:340,no:14,d:'lines 배열에서 빈 줄을 지우고 처음 세 줄, 최대 1,500자만 남깁니다.',cfg:'lines.slice(0,3).join("\\n")',ms:30},
+{id:'exit_dup',n:'정상 종료 · 중복',k:'exit',x:790,y:424,d:'skipped_duplicate 상태를 남기고 종료합니다. 요약 호출 0회, 저장 0행.',cfg:'status = skipped_duplicate',ms:null},
+{id:'claude',n:'Claude 한국어 요약',k:'http',x:980,y:340,no:13,d:'제목과 본문을 로컬 브리지로 한 번 보냅니다. 브리지는 구독 OAuth의 claude -p(Haiku)를 도구 없이 호출해 3문장 이하 요약과 감성을 JSON으로 받습니다.',cfg:'POST :11435/summarize · timeout 150s · maxTries 3',ms:7290},
+{id:'trim',n:'최대 3줄로 정리',k:'set',x:1170,y:340,no:14,d:'lines 배열에서 빈 줄을 지우고 처음 세 줄, 최대 1,500자만 남깁니다.',cfg:'lines.slice(0,3).join("\\n")',ms:31},
 {id:'ok',n:'요약 내용 있음?',k:'logic',x:1360,y:340,no:15,d:'최종 요약이 비어 있으면 실패로 보냅니다.',cfg:'If: summary 길이 > 0',ms:4},
 {id:'exit_fail',n:'실패 · 빈 요약',k:'fail',x:1170,y:424,d:'빈 요약을 실패로 기록하고 저장을 중단합니다. 빈 행이 DB에 쌓이지 않습니다.',cfg:'stopAndError',ms:null},
 {id:'nsv',n:'Notion에 저장?',k:'logic',x:1360,y:540,no:16,d:'Notion 경로(썸네일 포함)와 로컬 경로로 가릅니다.',cfg:'storage === "notion"',ms:1},
-{id:'thumb',n:'Antigravity 썸네일 생성',k:'http',x:1170,y:540,no:17,d:'브리지가 agy(구독 OAuth)의 이미지 생성 도구로 1200×630 PNG를 만듭니다. 시험 호출은 36~70초 걸렸고 아래 8.2초는 변경 전(Claude SVG) 기록입니다. agy가 실패하면 브리지가 Codex로 대체하고, 실패해도 다음으로 넘어갑니다.',cfg:'POST :11435/thumbnail · onError continue',ms:8216},
-{id:'upl',n:'Notion 파일 업로드 생성',k:'http',x:980,y:540,no:18,d:'Notion file_uploads 슬롯을 만듭니다. 실패해도 계속 진행합니다.',cfg:'POST /v1/file_uploads · onError continue',ms:378},
-{id:'join',n:'업로드 정보 결합',k:'set',x:790,y:540,no:19,d:'업로드 슬롯 정보와 PNG 데이터를 한 항목으로 합칩니다.',cfg:'Edit Fields',ms:8},
-{id:'conv',n:'썸네일 PNG 변환',k:'set',x:600,y:540,no:20,d:'base64 문자열을 PNG 바이너리 파일로 변환합니다.',cfg:'Convert to File',ms:9},
-{id:'send',n:'Notion 파일 업로드 전송',k:'http',x:410,y:540,no:21,d:'PNG를 Notion에 올립니다. 확인되지 않거나 이미지가 비어 있으면 썸네일 없이 행을 만듭니다.',cfg:'POST /v1/file_uploads/{id}/send · onError continue',ms:916},
-{id:'row',n:'Notion 뉴스 행 생성',k:'http',x:220,y:540,no:22,d:'제목·요약문·원문 링크·발행일시·기사 키·감성을 속성에 넣고 업로드가 확인되고 이미지가 비어 있지 않으면 커버와 썸네일을 붙입니다. 쓰기 응답 유실 시 중복 행을 막으려고 재시도 0회입니다.',cfg:'POST /v1/pages · retry 0',ms:449},
+{id:'thumb',n:'Antigravity 썸네일 생성',k:'http',x:1170,y:540,no:17,d:'브리지가 agy(구독 OAuth)의 이미지 생성 도구로 1200×630 PNG를 만듭니다. 실행 #179에서는 172초 걸렸습니다. agy가 실패하면 브리지가 Codex로 대체하고, 실패해도 다음으로 넘어갑니다.',cfg:'POST :11435/thumbnail · onError continue',ms:172298},
+{id:'upl',n:'Notion 파일 업로드 생성',k:'http',x:980,y:540,no:18,d:'Notion file_uploads 슬롯을 만듭니다. 실패해도 계속 진행합니다.',cfg:'POST /v1/file_uploads · onError continue',ms:513},
+{id:'join',n:'업로드 정보 결합',k:'set',x:790,y:540,no:19,d:'업로드 슬롯 정보와 PNG 데이터를 한 항목으로 합칩니다.',cfg:'Edit Fields',ms:11},
+{id:'conv',n:'썸네일 PNG 변환',k:'set',x:600,y:540,no:20,d:'base64 문자열을 PNG 바이너리 파일로 변환합니다.',cfg:'Convert to File',ms:13},
+{id:'send',n:'Notion 파일 업로드 전송',k:'http',x:410,y:540,no:21,d:'PNG를 Notion에 올립니다. 확인되지 않거나 이미지가 비어 있으면 썸네일 없이 행을 만듭니다.',cfg:'POST /v1/file_uploads/{id}/send · onError continue',ms:1155},
+{id:'row',n:'Notion 뉴스 행 생성',k:'http',x:220,y:540,no:22,d:'제목·요약문·원문 링크·발행일시·기사 키·감성을 속성에 넣고 업로드가 확인되고 이미지가 비어 있지 않으면 커버와 썸네일을 붙입니다. 쓰기 응답 유실 시 중복 행을 막으려고 재시도 0회입니다.',cfg:'POST /v1/pages · retry 0',ms:514},
 {id:'done',n:'저장 완료',k:'set',x:30,y:540,no:23,d:'saved 상태를 남깁니다.',cfg:'status = saved',ms:1},
 {id:'lrow',n:'로컬 뉴스 행 저장',k:'table',x:1170,y:620,d:'로컬 모드에서 제목·요약·링크·발행일을 데이터 테이블에 저장합니다.',cfg:'Data Table insert',ms:null}
 ];
@@ -735,25 +732,25 @@ g.addEventListener('click',function(){show(n.id,true)});g.addEventListener('keyd
 var packet=se('circle',{class:'pkt',r:6,cx:-20,cy:-20},G);
 
 function show(id,sel){if(sel){$$('.gn',G).forEach(function(g){g.classList.remove('sel')});nodeEls[id].classList.add('sel')}var n=NM[id];var out=E.filter(function(e){return e[0]===id}).map(function(e){return NM[e[1]].n}).join(' · ')||'없음 (종료)';
-$('#info').innerHTML='<h4><span class="badge" style="color:'+KC[n.k]+'">'+KL[n.k]+'</span>'+n.n+'</h4><p>'+n.d+'</p><dl><dt>설정</dt><dd>'+n.cfg+'</dd><dt>실행 #27 소요</dt><dd>'+(n.ms==null?'기록 없음 (실행된 적 없는 경로 또는 신규 노드)':n.ms+' ms')+'</dd><dt>다음</dt><dd>'+out+'</dd></dl>'}
+$('#info').innerHTML='<h4><span class="badge" style="color:'+KC[n.k]+'">'+KL[n.k]+'</span>'+n.n+'</h4><p>'+n.d+'</p><dl><dt>설정</dt><dd>'+n.cfg+'</dd><dt>실행 #179 소요</dt><dd>'+(n.ms==null?'기록 없음 (실행된 적 없는 경로 또는 신규 노드)':n.ms+' ms')+'</dd><dt>다음</dt><dd>'+out+'</dd></dl>'}
 
 /* scenarios */
 var BASE=['t1','cfg','split','rss','ext','flt','any','srt','lim','nm','nlook','dup'];
 var SC=[
-{id:'a',l:'정상 저장',tag:'기록 · 실행 #27',path:BASE.concat(['claude','trim','ok','nsv','thumb','upl','join','conv','send','row','done']),res:['ok','saved · Notion 행 1개 생성'],note:'실제 실행 #27의 노드별 소요 시간을 재생합니다. “피드 주소 펼치기”는 이후에 추가된 노드라 기록이 없습니다.'},
-{id:'b',l:'중복 기사',tag:'기록 · 실행 #28',path:BASE.concat(['exit_dup']),ms:{nlook:430,dup:3,exit_dup:3},res:['sk','skipped_duplicate · 모델 호출 0회'],note:'같은 기사를 다시 만나면 요약 앞에서 끝납니다. 실행 #28·#29가 이 경로였습니다.'},
-{id:'c',l:'기사 0건',tag:'기록 · 검증 워크플로우',path:['t1','cfg','split','rss','ext','flt','any','exit_none'],ms:{rss:12},res:['sk','skipped_no_match · 정상 종료'],note:'11월 23일 빈 피드 검증(실행 #14·#18)의 경로입니다. 요약·저장 호출이 생략됩니다.'},
-{id:'d',l:'Notion 404 → 재시도',tag:'기록 · 실행 #26',path:BASE.slice(0,11),retry:{id:'nlook',n:3,ms:6948,err:'The resource you are requesting could not be found'},res:['er','failed · Notion 조회 3회 시도 후 중단'],note:'DB를 통합에 연결하기 전의 실제 실패입니다. 최초 1회 + 재시도 2회, 약 6.9초 뒤 실패로 기록됐습니다.'},
+{id:'a',l:'정상 저장',tag:'기록 · 실행 #179',path:BASE.concat(['claude','trim','ok','nsv','thumb','upl','join','conv','send','row','done']),res:['ok','saved · Notion 행 1개 생성'],note:'실행 #179의 노드별 소요 시간을 재생합니다.'},
+{id:'b',l:'중복 기사',tag:'기록 · 실행 #180',path:BASE.concat(['exit_dup']),ms:{nlook:520,dup:7,exit_dup:6},res:['sk','skipped_duplicate · 모델 호출 0회'],note:'같은 기사를 다시 만나면 요약 앞에서 끝납니다. 실행 #180이 이 경로였습니다.'},
+{id:'c',l:'기사 0건',tag:'설계 경로',path:['t1','cfg','split','rss','ext','flt','any','exit_none'],ms:{rss:12},res:['sk','skipped_no_match · 정상 종료'],note:'통과한 기사가 없으면 요약·저장 호출 없이 끝납니다.'},
+{id:'d',l:'피드 403 → 재시도',tag:'기록 · 실행 #178',path:['t1','cfg','split','rss'],retry:{id:'rss',n:3,ms:6700,err:'Status code 403'},res:['er','failed · RSS 읽기 3회 시도 후 중단'],note:'한 피드가 요청을 거절해 실패로 기록된 실행입니다. 해당 피드는 다른 피드로 바꿨습니다.'},
 {id:'e',l:'빈 요약',tag:'설계 경로',path:BASE.concat(['claude','trim','ok','exit_fail']),ms:{claude:4100,trim:20,ok:3,exit_fail:2},res:['er','failed · 빈 요약은 저장하지 않음'],note:'실제로 발생한 기록은 없는 설계 경로입니다. 빈 행이 DB에 쌓이지 않게 막습니다.'},
 {id:'f',l:'썸네일 실패',tag:'설계 경로',path:BASE.concat(['claude','trim','ok','nsv','thumb','upl','join','conv','send','row','done']),warn:['thumb'],ms:{thumb:1500,upl:0,join:5,conv:5,send:5,row:430},res:['ok','saved · 썸네일 없이 요약만 저장'],note:'실제로 발생한 기록은 없는 설계 경로입니다. 썸네일 노드는 오류가 나도 다음 단계로 넘어가고 행은 커버 없이 만들어집니다.'},
-{id:'g',l:'로컬 모드',tag:'기록 · 실행 #9·#19',path:['t1','cfg','split','rss','ext','flt','any','srt','lim','nm','llook','dup','claude','trim','ok','nsv','lrow','done'],ms:{llook:60,lrow:70},res:['ok','saved · 로컬 데이터 테이블에 저장'],note:'Notion 연결 없이 n8n 데이터 테이블에 저장하는 검증용 분기입니다(11월 23일).'}
+{id:'g',l:'로컬 모드',tag:'설계 경로',path:['t1','cfg','split','rss','ext','flt','any','srt','lim','nm','llook','dup','claude','trim','ok','nsv','lrow','done'],ms:{llook:60,lrow:70},res:['ok','saved · 로컬 데이터 테이블에 저장'],note:'Notion 연결 없이 n8n 데이터 테이블에 저장하는 검증용 분기입니다.'}
 ];
 var cur=SC[0],token=0,playing=false,clock=0;
 $('#scen').innerHTML=SC.map(function(s,i){return '<button data-i="'+i+'" aria-pressed="'+(i===0)+'">'+s.l+'<small>'+s.tag+'</small></button>'}).join('');
 function pick(i){cur=SC[i];$$('#scen button').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});reset();$('#info').innerHTML='<h4>'+cur.l+' <span class="badge '+(cur.tag.indexOf('설계')===0?'part':'ok')+'">'+cur.tag+'</span></h4><p>'+cur.note+'</p><dl><dt>경유 노드</dt><dd>'+cur.path.length+'개</dd><dt>결과</dt><dd>'+cur.res[1]+'</dd></dl>'}
 $$('#scen button').forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.i)})});
 function reset(){token++;playing=false;clock=0;$('#play').innerHTML=svg('play')+' 재생';$$('.gn',G).forEach(function(g){g.classList.remove('act','done','err')});Object.keys(edgeEls).forEach(function(k){edgeEls[k].classList.remove('on','fail')});packet.setAttribute('cx',-20);packet.setAttribute('cy',-20);$('#log').innerHTML='';var r=$('#rchip');r.className='resultchip';r.textContent='대기'}
-function fmt(ms){var s=Math.floor(ms/1000),m=ms%1000;return '09:00:'+String(s).padStart(2,'0')+'.'+String(m).padStart(3,'0')}
+function fmt(ms){var s=Math.floor(ms/1000),m=ms%1000;return '16:00:'+String(s).padStart(2,'0')+'.'+String(m).padStart(3,'0')}
 function log(cls,txt){var l=h('div','l','<span class="t">['+fmt(clock)+']</span> '+txt);if(cls)l.firstChild.insertAdjacentHTML('afterend','');l.className='l '+cls;var b=$('#log');b.appendChild(l);b.scrollTop=b.scrollHeight}
 function spd(){return [0.5,0.8,1.2,1.8,2.6,4][+$('#spd').value-1]}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms/spd())})}
@@ -767,7 +764,7 @@ for(var i=0;i<cur.path.length;i++){if(my!==token)return;var id=cur.path[i],prev=
 if(prev){await travel(prev,id,false);if(my!==token)return}
 nodeEls[id].classList.add('act');show(id,false);scrollTo(id);
 var ms=msOf(id);
-if(cur.retry&&cur.retry.id===id){log('nm','▶ '+n.n+' 시도 1/3');await sleep(500);log('er','  ✕ 404 '+cur.retry.err);clock+=316;for(var a=2;a<=cur.retry.n;a++){log('wn','  ↻ 3초 대기 후 재시도 '+(a-1)+'/2');await sleep(450);clock+=3000;log('nm','▶ '+n.n+' 시도 '+a+'/3');await sleep(380);clock+=316;log('er','  ✕ 404');}
+if(cur.retry&&cur.retry.id===id){log('nm','▶ '+n.n+' 시도 1/3');await sleep(500);log('er','  ✕ '+cur.retry.err);clock+=316;for(var a=2;a<=cur.retry.n;a++){log('wn','  ↻ 3초 대기 후 재시도 '+(a-1)+'/2');await sleep(450);clock+=3000;log('nm','▶ '+n.n+' 시도 '+a+'/3');await sleep(380);clock+=316;log('er','  ✕ 403');}
 nodeEls[id].classList.remove('act');nodeEls[id].classList.add('err');log('er','■ '+n.n+' 실패 · 총 '+cur.retry.ms+'ms · 실행 상태 error');var rr=$('#rchip');rr.className='resultchip er';rr.textContent=cur.res[1];playing=false;$('#play').innerHTML=svg('play')+' 재생';return}
 var warn=cur.warn&&cur.warn.indexOf(id)>=0;
 log(warn?'wn':(isErr?'er':'nm'),'▶ '+n.n+(n.ms==null&&!(cur.ms&&cur.ms[id]!=null)?' <span class="t">(소요 시간 기록 없음)</span>':''));
@@ -790,14 +787,14 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function testF(){var t=fT.value.trim(),b=fB.value.trim();var v=$('#fV');var txt=t+' '+b;
 if(!t||!b){v.className='verd fail';v.innerHTML='<div class="ball">'+svg('x')+'</div><div><b>탈락 · 필수 필드 없음</b><small>제목과 본문이 모두 있어야 통과합니다.</small></div>';return}
 var m=txt.match(RE);
-if(!m){v.className='verd fail';v.innerHTML='<div class="ball">'+svg('x')+'</div><div><b>탈락 · 키워드 없음</b><small>제목·본문에 국제 정세·정치 키워드가 없습니다. 요약 호출 없이 다음 기사로 갑니다.</small></div>';return}
+if(!m){v.className='verd fail';v.innerHTML='<div class="ball">'+svg('x')+'</div><div><b>탈락 · 키워드 없음</b><small>제목·본문에 AI 키워드가 없습니다. 요약 호출 없이 다음 기사로 갑니다.</small></div>';return}
 var kw=m[0],i=m.index,nx=txt.charAt(i+kw.length),warn=(/[가-힣]/.test(kw)&&kw.length===1&&/[가-힣]/.test(nx));
 var hl=esc(txt).replace(new RegExp(esc(kw).replace(/[.*+?^$()|[\]\\]/g,'\\$&'),'i'),function(x){return '<mark>'+x+'</mark>'});
 v.className='verd pass';v.innerHTML='<div class="ball">'+svg('check')+'</div><div><b>통과 · 키워드 “'+esc(kw)+'”</b><small>'+(warn?'<span style="color:var(--amber)">⚠ 단어의 일부(“'+esc(kw+nx)+'…”)에 걸렸습니다. 한국어 키워드에는 경계 검사가 없습니다.</span><br>':'')+hl.slice(0,220)+'</small></div>'}
 fT.addEventListener('input',testF);fB.addEventListener('input',testF);
 $('#samples').innerHTML=D.samples.map(function(s,i){var ok=RE.test(s.title+' '+s.body);return '<button data-i="'+i+'"><em>'+(ok?'PASS':'DROP')+' · '+s.src+'</em>'+esc(s.title.slice(0,46))+(s.title.length>46?'…':'')+'</button>'}).join('');
 $$('#samples button').forEach(function(b){b.addEventListener('click',function(){var s=D.samples[+b.dataset.i];fT.value=s.title;fB.value=s.body;testF()})});
-var first=D.samples.filter(function(s){return /핵심/.test(s.title)})[0]||D.samples[0];fT.value=first.title;fB.value=first.body;testF();
+var first=D.samples[0];fT.value=first.title;fB.value=first.body;testF();
 
 /* ---------- sha256 + dedup ---------- */
 function sha256(str){var enc=new TextEncoder().encode(str);var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
@@ -856,8 +853,8 @@ function size(){var r=cv.getBoundingClientRect();W=r.width;Hh=r.height;cv.width=
 size();window.addEventListener('resize',size);
 var P=[],last=0,saved=0,dropped=0,dup=0,spawnT=0,seed=11,vis=true;
 function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
-var feedNames=['BBC','연합','경향','연합 정치'];
-function spawn(){var y=Hh*.5+(rnd()*40-20);P.push({x:-60,y:y,v:70+rnd()*30,s:0,a:1,t:feedNames[Math.floor(rnd()*4)],fate:rnd()<.43?'drop':(rnd()<.14?'dup':'ok'),dy:0,vy:0,done:0})}
+var feedNames=['Verge','MIT','AI타임스','ZDNet'];
+function spawn(){var y=Hh*.5+(rnd()*40-20);P.push({x:-60,y:y,v:70+rnd()*30,s:0,a:1,t:feedNames[Math.floor(rnd()*4)],fate:rnd()<.19?'drop':(rnd()<.14?'dup':'ok'),dy:0,vy:0,done:0})}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 var stack=[];
 function draw(ts){if(!vis){requestAnimationFrame(draw);return}var dt=Math.min((ts-last)/1000,.05);last=ts;ctx.clearRect(0,0,W,Hh);var cy=Hh*.5;
