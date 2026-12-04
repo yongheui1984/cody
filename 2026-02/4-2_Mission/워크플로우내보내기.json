@@ -1,0 +1,1189 @@
+{
+  "name": "세미나 B · 뉴스 요약",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 16,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "cf6674d5-9171-4575-bdc2-86286ca87182",
+      "name": "매일 예약 실행",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "169342ee-1f21-4f2f-9013-d6c16d6879a5",
+      "name": "수동 검증",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8f2a6442-a051-465f-b697-d5682b4277db",
+              "name": "feedUrls",
+              "value": "={{ ['https://feeds.bbci.co.uk/news/world/rss.xml','https://www.yna.co.kr/rss/international.xml','https://www.yna.co.kr/rss/politics.xml','https://www.khan.co.kr/rss/rssdata/kh_world.xml'] }}",
+              "type": "array"
+            },
+            {
+              "id": "bcb63077-45da-4b5f-931d-6a18f91de856",
+              "name": "modelUrl",
+              "value": "={{ $env.NEWS_SUMMARY_URL || 'http://host.docker.internal:11435/summarize' }}",
+              "type": "string"
+            },
+            {
+              "id": "5690c55d-71ff-4644-a65a-7d37c68f21b1",
+              "name": "storage",
+              "value": "={{ $env.NEWS_STORAGE_MODE || 'local' }}",
+              "type": "string"
+            },
+            {
+              "id": "cb9bcb57-2a61-475e-9fb4-2eea93d43588",
+              "name": "notionDataSource",
+              "value": "={{ $env.NEWS_NOTION_DATA_SOURCE_ID || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c4d4914c-f4fb-44d1-9028-09f4f454398b",
+              "name": "keywords",
+              "value": "(?<![a-z])(?:president|prime minister|election|parliament|congress|senate|sanction|ceasefire|war|diplomat|summit|treaty|government|minister|nato|united nations|military|missile|nuclear|trade war|tariff|protest|coup|referendum|talks)s?(?![a-z])|정상회담|대통령|총리|외교|정부|국회|선거|제재|전쟁|휴전|협상|의회|정당|대선|총선|여당|야당|북한|유엔|나토|안보|미사일|핵무기|핵실험|핵협상|핵전력|핵위협|관세|탄핵|국방|정치|정상|회담|공습|분쟁",
+              "type": "string"
+            },
+            {
+              "id": "0993728f-7a59-46a4-90a5-0679cae71123",
+              "name": "notionApi",
+              "value": "={{ $env.NEWS_NOTION_API || 'https://api.notion.com' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "21971ad6-d508-4d8f-ae47-05f70949eb1a",
+      "name": "운영 설정",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.feedUrls }}",
+        "options": {
+          "customFields": "published, updated, summary"
+        }
+      },
+      "id": "033eb615-28eb-4276-b4ed-513cf0ac0600",
+      "name": "공개 RSS 읽기",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4a2ef20e-9c38-4148-b4c0-c918490cd90d",
+              "name": "title",
+              "value": "={{ ($json.title || '').replace(/&quot;/g, '\"').replace(/&#0?39;|&apos;/g, \"'\").replace(/&amp;/g, '&').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "23ca0ee4-c9c0-44cb-b407-dc088246ea38",
+              "name": "url",
+              "value": "={{ ($json.link || '').trim().split('#')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "f62353e0-23c9-4d1c-8b38-9b06ad3b7fe1",
+              "name": "body",
+              "value": "={{ ($json['content:encoded'] || $json.content || $json.summary || $json.contentSnippet || '').removeTags().replace(/&quot;/g, '\"').replace(/&#0?39;|&apos;/g, \"'\").replace(/&amp;/g, '&').replace(/\\s+/g, ' ').replace(/\\s*(?:…\\s*)?Read the full story at The Verge\\.?$/i, '').trim().slice(0, 6000) }}",
+              "type": "string"
+            },
+            {
+              "id": "e8089a42-8e5f-4459-b2ad-ea89c1425d7c",
+              "name": "published",
+              "value": "={{ DateTime.fromISO($json.published?._ || $json.published || $json.isoDate || '').toUTC().toISO() || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "4da39196-fcdc-4cbe-82ef-81b030b9f7d7",
+              "name": "categories",
+              "value": "={{ ($json.categories || []).join(' ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ccf57013-2d58-4b51-8f12-199ddc47b394",
+      "name": "제목·링크·본문·발행일 추출",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cee5c334-5a9e-4683-81cb-7aa86b6ed525",
+              "leftValue": "={{ $json.title.length > 0 && /^https?:\\/\\//i.test($json.url) && $json.body.length > 0 && Boolean($json.published) && new RegExp($('운영 설정').first().json.keywords, 'i').test($json.title + ' ' + $json.categories + ' ' + $json.body) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "df8f46f5-02bf-485c-9dc0-18d0a3114b4a",
+      "name": "주제와 필수 필드 검사",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "18183502-4f39-4742-8b44-11ccbc121539",
+              "leftValue": "={{ Boolean($json.url) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e3e3511f-f11b-4206-b6c4-e800270165ea",
+      "name": "요약할 기사 있음?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "98f1ceb8-e704-4261-8607-85e19f0c1804",
+              "name": "status",
+              "value": "skipped_no_match",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8baf6039-0767-4023-af20-51daa2ccfabc",
+      "name": "정상 종료 · 기사 없음",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "published",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2724b756-2f26-42c3-8d39-3f69af1bb8c5",
+      "name": "발행일 최신순",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": 1
+      },
+      "id": "e4fbe62b-1be4-4cf3-a230-f697421622e4",
+      "name": "최신 기사 1건",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "07f30419-bab3-4ee0-b380-f714faac4231",
+              "leftValue": "={{ $('운영 설정').first().json.storage === 'notion' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c821fea6-59d6-4246-991f-4a6930e5ddec",
+      "name": "Notion 모드?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('운영 설정').first().json.notionApi + '/v1/data_sources/' + $('운영 설정').first().json.notionDataSource + '/query' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.NEWS_NOTION_TOKEN }}"
+            },
+            {
+              "name": "Notion-Version",
+              "value": "2025-09-03"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { page_size: 1, filter: { property: \"기사 키\", rich_text: { equals: $json.url.hash(\"sha256\") } } } }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "73bf5c49-eb3e-4b2a-898d-ee631a8ce556",
+      "name": "Notion 원문 링크 조회",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        -120
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "ai_news_digest",
+          "mode": "name"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "url",
+              "condition": "eq",
+              "keyValue": "={{ $json.url }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "4c30bb75-1eb2-4127-95ae-7d1609fa56e0",
+      "name": "로컬 원문 링크 조회",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        120
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6a27e2e7-e9a7-480c-99f9-70ec02fd7e7f",
+              "leftValue": "={{ Boolean($json.id) || ($json.results || []).length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cdcf2f4d-717e-423c-a778-5f99f8d41833",
+      "name": "이미 저장한 기사?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc48b2e8-f990-45fa-897f-bf5e781b5084",
+              "name": "status",
+              "value": "skipped_duplicate",
+              "type": "string"
+            },
+            {
+              "id": "a050dc1c-5aaa-4d35-a0f8-a50943cd9b42",
+              "name": "url",
+              "value": "={{ $('최신 기사 1건').first().json.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e8d2cd8e-a5dc-47a1-8afa-6794d589ed6b",
+      "name": "정상 종료 · 중복",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('운영 설정').first().json.modelUrl }}",
+        "sendHeaders": false,
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { title: $('최신 기사 1건').first().json.title, body: $('최신 기사 1건').first().json.body } }}",
+        "options": {
+          "timeout": 150000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "82552ce9-020e-41ce-9f76-2f90848b677d",
+      "name": "Claude 한국어 요약",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        60
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eee150ca-452a-41e9-8a43-6e1aff168749",
+              "name": "title",
+              "value": "={{ $('최신 기사 1건').first().json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "88d0f1d8-36aa-4db4-a602-cc0d86796191",
+              "name": "summary",
+              "value": "={{ ($json.lines || []).flatMap(line => line.split(/\\r?\\n/)).map(line => line.trim()).filter(line => line.length > 0).slice(0, 3).join('\\n').slice(0, 1500).trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "8c4b86c4-ba76-4be1-a7f3-0348ff978f6a",
+              "name": "url",
+              "value": "={{ $('최신 기사 1건').first().json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "67f1e9a3-38f2-49c7-b6e3-7dfe34a9e823",
+              "name": "published",
+              "value": "={{ $('최신 기사 1건').first().json.published }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "11e8d81d-1ada-442a-a06a-2be448b154e4",
+      "name": "최대 3줄로 정리",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2640,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a68b7c26-a624-4dea-8f1f-471d44e5c8ae",
+              "leftValue": "={{ Boolean($json.summary) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fd12549b-b49f-4021-b336-d28c53eca739",
+      "name": "요약 내용 있음?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "Claude가 비어 있는 요약을 반환했습니다."
+      },
+      "id": "6e0c978b-f651-4695-bfde-b77dab0e5abb",
+      "name": "실패 · 빈 요약",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        3080,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "64768036-08a2-420f-90c5-c30b03d037bb",
+              "leftValue": "={{ $('운영 설정').first().json.storage === 'notion' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e631f646-e220-4f82-bb1d-92ce7a37338c",
+      "name": "Notion에 저장?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3080,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('운영 설정').first().json.notionApi + '/v1/pages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.NEWS_NOTION_TOKEN }}"
+            },
+            {
+              "name": "Notion-Version",
+              "value": "2025-09-03"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => { const a = $('최대 3줄로 정리').first().json; const sentiment = $('Claude 한국어 요약').first().json.sentiment; const up = $('Notion 파일 업로드 전송').first().json; const png = $('업로드 정보 결합').first().json.png || ''; const ok = up.status === 'uploaded' && Boolean(up.id) && png.length > 1000; const file = { id: up.id }; const properties = { '제목': { title: [{ text: { content: a.title } }] }, '요약문': { rich_text: [{ text: { content: a.summary } }] }, '원문 링크': { url: a.url }, '발행일시': { date: { start: a.published } }, '기사 키': { rich_text: [{ text: { content: a.url.hash('sha256') } }] }, '감성': { select: { name: ['긍정', '부정', '중립'].includes(sentiment) ? sentiment : '중립' } } }; const body = { parent: { type: 'data_source_id', data_source_id: $('운영 설정').first().json.notionDataSource }, properties }; if (ok) { properties['썸네일'] = { files: [{ name: 'thumbnail.png', type: 'file_upload', file_upload: file }] }; body.cover = { type: 'file_upload', file_upload: file }; } return body; })() }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "a2664618-3a86-495d-bdc0-14787712ff37",
+      "name": "Notion 뉴스 행 생성",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4400,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "ai_news_digest",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      },
+      "id": "87fed3b9-eae7-4b20-b04b-75640457c641",
+      "name": "로컬 뉴스 행 저장",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4400,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "656c51fc-525e-4bb2-9714-87d25ddcd540",
+              "name": "status",
+              "value": "saved",
+              "type": "string"
+            },
+            {
+              "id": "7d1f1118-b993-45bd-97c2-3fc33fa27d2b",
+              "name": "url",
+              "value": "={{ $('최신 기사 1건').first().json.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9039bc2b-2e99-4cc2-a0b7-ac2e36a2c289",
+      "name": "저장 완료",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4620,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('운영 설정').first().json.modelUrl.replace(/\\/summarize$/, '/thumbnail') }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { title: $('최대 3줄로 정리').first().json.title, summary: $('최대 3줄로 정리').first().json.summary } }}",
+        "options": {
+          "timeout": 150000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "2b4d4015-0a7c-4ac2-921e-9741494c306c",
+      "name": "Antigravity 썸네일 생성",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3300,
+        -60
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('운영 설정').first().json.notionApi + '/v1/file_uploads' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.NEWS_NOTION_TOKEN }}"
+            },
+            {
+              "name": "Notion-Version",
+              "value": "2025-09-03"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { mode: 'single_part', filename: 'thumbnail.png', content_type: 'image/png' } }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "9576b701-493f-4c92-b164-ef82f648bd13",
+      "name": "Notion 파일 업로드 생성",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3520,
+        -60
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "83058572-6b7e-45a9-96c9-40e2e1a53902",
+              "name": "png",
+              "value": "={{ $('Antigravity 썸네일 생성').first().json.png || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "41dba785-76be-46e6-bd69-2ba70e7a1b01",
+      "name": "업로드 정보 결합",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3740,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "png",
+        "binaryPropertyName": "thumb",
+        "options": {
+          "fileName": "thumbnail.png",
+          "mimeType": "image/png"
+        }
+      },
+      "id": "df8b9257-7349-49df-befc-fdbb24dee8be",
+      "name": "썸네일 PNG 변환",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3960,
+        -60
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('운영 설정').first().json.notionApi + '/v1/file_uploads/' + $('Notion 파일 업로드 생성').first().json.id + '/send' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.NEWS_NOTION_TOKEN }}"
+            },
+            {
+              "name": "Notion-Version",
+              "value": "2025-09-03"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "thumb"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "9f36d616-f84e-4db7-8869-37670f6d21ea",
+      "name": "Notion 파일 업로드 전송",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4180,
+        -60
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "feedUrls",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "id": "5b1f6a0e-7c3d-4e52-9a41-2d8e0c7f13aa",
+      "name": "피드 주소 펼치기",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        330,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "매일 예약 실행": {
+      "main": [
+        [
+          {
+            "node": "운영 설정",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "수동 검증": {
+      "main": [
+        [
+          {
+            "node": "운영 설정",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "운영 설정": {
+      "main": [
+        [
+          {
+            "node": "피드 주소 펼치기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "공개 RSS 읽기": {
+      "main": [
+        [
+          {
+            "node": "제목·링크·본문·발행일 추출",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "제목·링크·본문·발행일 추출": {
+      "main": [
+        [
+          {
+            "node": "주제와 필수 필드 검사",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "주제와 필수 필드 검사": {
+      "main": [
+        [
+          {
+            "node": "요약할 기사 있음?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "요약할 기사 있음?": {
+      "main": [
+        [
+          {
+            "node": "발행일 최신순",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "정상 종료 · 기사 없음",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "발행일 최신순": {
+      "main": [
+        [
+          {
+            "node": "최신 기사 1건",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "최신 기사 1건": {
+      "main": [
+        [
+          {
+            "node": "Notion 모드?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion 모드?": {
+      "main": [
+        [
+          {
+            "node": "Notion 원문 링크 조회",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "로컬 원문 링크 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion 원문 링크 조회": {
+      "main": [
+        [
+          {
+            "node": "이미 저장한 기사?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "로컬 원문 링크 조회": {
+      "main": [
+        [
+          {
+            "node": "이미 저장한 기사?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "이미 저장한 기사?": {
+      "main": [
+        [
+          {
+            "node": "정상 종료 · 중복",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Claude 한국어 요약",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "최대 3줄로 정리": {
+      "main": [
+        [
+          {
+            "node": "요약 내용 있음?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "요약 내용 있음?": {
+      "main": [
+        [
+          {
+            "node": "Notion에 저장?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "실패 · 빈 요약",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion에 저장?": {
+      "main": [
+        [
+          {
+            "node": "Antigravity 썸네일 생성",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "로컬 뉴스 행 저장",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion 뉴스 행 생성": {
+      "main": [
+        [
+          {
+            "node": "저장 완료",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "로컬 뉴스 행 저장": {
+      "main": [
+        [
+          {
+            "node": "저장 완료",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude 한국어 요약": {
+      "main": [
+        [
+          {
+            "node": "최대 3줄로 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Antigravity 썸네일 생성": {
+      "main": [
+        [
+          {
+            "node": "Notion 파일 업로드 생성",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion 파일 업로드 생성": {
+      "main": [
+        [
+          {
+            "node": "업로드 정보 결합",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "업로드 정보 결합": {
+      "main": [
+        [
+          {
+            "node": "썸네일 PNG 변환",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "썸네일 PNG 변환": {
+      "main": [
+        [
+          {
+            "node": "Notion 파일 업로드 전송",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion 파일 업로드 전송": {
+      "main": [
+        [
+          {
+            "node": "Notion 뉴스 행 생성",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "피드 주소 펼치기": {
+      "main": [
+        [
+          {
+            "node": "공개 RSS 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Seoul",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "executionTimeout": 600
+  }
+}
